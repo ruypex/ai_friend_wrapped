@@ -1,0 +1,6 @@
+{"v":1,"kind":"ai-friend-wrapped","meta":{"name":"Kuba","lang":"pl","year":2026,"assistant":"Gemini","scope":"tylko krótka pamięć asystenta","depth":"thin"},
+ "title":"Rok małych kroków","word":"Spokój",
+ "universe":[{"label":"Gotowanie","weight":0.8,"group":"dom"},{"label":"Rower","weight":0.6,"group":"ruch"},{"label":"Python","weight":0.5,"group":"nauka"},{"label":"Kryminały","weight":0.4,"group":"czytanie"}],
+ "smallWins":[{"win":"Pierwszy skrypt, który działa","why":"Bo był Twój od pierwszej do ostatniej linijki.","src":"rozmowa z lutego"}],
+ "futures":[{"door":"strength","title":"Skrypt do przepisów","why":"Gotowanie i Python w jednym.","firstStep":"Zapisz trzy przepisy jako listę w pliku."},{"door":"blend","title":"Trasa rowerowa z mapą","why":"Rower i dane.","firstStep":"Zapisz jedną trasę."},{"door":"joy","title":"Kryminał na balkonie","why":"Bez celu.","firstStep":"Wybierz jedną książkę."}],
+ "message":{"hello":"Cześć, Kuba. Tu Gemini.","callbacks":["Pamiętam pierwszy działający skrypt."],"insight":"Małe kroki też są drogą.","closing":"Dzięki za rozmowy.","ps":""}}

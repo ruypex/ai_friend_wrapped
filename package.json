@@ -1,0 +1,25 @@
+{
+  "name": "ai-friend-wrapped",
+  "version": "1.0.0",
+  "description": "AI Friend Wrapped 2026: odtwarzacz animowanego podsumowania roku z danych AIWRAPPED v1.",
+  "main": "dist/player.js",
+  "jsdelivr": "dist/player.js",
+  "unpkg": "dist/player.js",
+  "files": [
+    "dist/"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "wrapped",
+    "year-in-review",
+    "ai",
+    "claude",
+    "chatgpt",
+    "gemini"
+  ],
+  "homepage": "https://ruypex.github.io/ai_friend_wrapped/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ruypex/ai_friend_wrapped.git"
+  }
+}
