@@ -1,6 +1,6 @@
 {
   "name": "ai-friend-wrapped",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "AI Friend Wrapped 2026: odtwarzacz animowanego podsumowania roku z danych AIWRAPPED v1.",
   "main": "dist/player.js",
   "jsdelivr": "dist/player.js",

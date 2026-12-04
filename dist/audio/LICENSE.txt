@@ -1,0 +1,6 @@
+AI Friend Wrapped 2026: music (01.mp3 ... 15.mp3)
+
+Generated with Suno (Pro plan) for this project by ruypex.
+NOT covered by the MIT License of the player code.
+You may use these files only together with the ai-friend-wrapped player.
+Any other use requires permission from the copyright holder.

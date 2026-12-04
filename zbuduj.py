@@ -56,6 +56,7 @@ main_js = body[i + len("<script>\n"): body.rindex("</script>")]
 player = f"""/*! {NPM} v{VER} | AI Friend Wrapped 2026 player | MIT */
 (function(){{'use strict';
 if(window.__afwPlayer)return;window.__afwPlayer=true;
+var ME=(document.currentScript&&document.currentScript.src)||'';if(ME&&!window.__afwAudio&&/\\/dist\\/player(\\.min)?\\.js/.test(ME))window.__afwAudio=ME.replace(/player(\\.min)?\\.js.*$/,'audio/');
 var CSS={json.dumps(css)},HTML={json.dumps(markup, ensure_ascii=False)},FONTS={json.dumps(fonts)},GSAP={json.dumps(gsap)};
 function MAIN(){{
 {main_js}
@@ -81,6 +82,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }})();
 """
 open(P("dist", "player.js"), "w", encoding="utf-8").write(player)
+
+# muzyka: 15 instrumentali w dist/audio (publikowane w paczce npm, ładowane z jsDelivr)
+mp3 = sorted(f for f in os.listdir(P("dist", "audio")) if f.endswith(".mp3"))
+assert mp3 == [f"{i:02d}.mp3" for i in range(1, 16)], "w dist/audio musi być 01.mp3 … 15.mp3"
 
 # 4. package.json
 pkg = {

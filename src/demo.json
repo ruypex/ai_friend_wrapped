@@ -9,10 +9,10 @@
     "form": "neutral",
     "scope": "DEMO: fikcyjna osoba i fikcyjne rozmowy, żeby pokazać wszystkie karty",
     "depth": "rich",
-    "tone": "ciepło, z lekkim humorem",
+    "tone": "na luzie, z jajem",
     "demo": true
   },
-  "title": "Rok, w którym wszystko miało drugie dno",
+  "title": "Glina, tabelki i zero instrukcji",
   "word": "Ciekawość",
   "world": "atlas",
   "hue": 28,
@@ -27,65 +27,65 @@
     "hours": [0, 0, 0, 0, 0, 0, 1, 3, 6, 9, 10, 11, 12, 10, 9, 11, 12, 13, 14, 15, 18, 22, 25, 13]
   },
   "universe": [
-    { "label": "Ceramika", "weight": 0.95, "group": "pasja", "src": "rozmowy z wiosny i jesieni" },
-    { "label": "Szkliwa", "weight": 0.7, "group": "pasja", "src": "rozmowy z kwietnia" },
+    { "label": "Ceramika", "weight": 0.95, "group": "po godzinach", "src": "rozmowy z wiosny i jesieni" },
+    { "label": "Szkliwa", "weight": 0.7, "group": "po godzinach", "src": "rozmowy z kwietnia" },
     { "label": "Arkusze kalkulacyjne", "weight": 0.6, "group": "praca", "src": "pamięć asystenta" },
     { "label": "Zakwas", "weight": 0.35, "group": "dom", "src": "rozmowy z lutego" },
     { "label": "Hiszpański", "weight": 0.45, "group": "nauka", "src": "rozmowy z lata" },
-    { "label": "Fotografia", "weight": 0.4, "group": "pasja", "src": "rozmowy z czerwca" },
+    { "label": "Fotografia", "weight": 0.4, "group": "po godzinach", "src": "rozmowy z czerwca" },
     { "label": "Mała działalność", "weight": 0.55, "group": "praca", "src": "rozmowy z października" },
     { "label": "Rośliny", "weight": 0.3, "group": "dom", "src": "pamięć asystenta" },
     { "label": "Historia sztuki", "weight": 0.38, "group": "nauka", "src": "rozmowy z maja" },
     { "label": "Bieganie", "weight": 0.25, "group": "ciało", "src": "Twoja odpowiedź w wywiadzie" }
   ],
   "eras": [
-    { "name": "Era glinianych palców", "when": "styczeń–marzec", "line": "Pierwsze miski, pierwsze pęknięcia, pierwsze pytania o temperaturę wypału.", "src": "rozmowy z I–III" },
-    { "name": "Era chemii popiołu", "when": "kwiecień–czerwiec", "line": "Szkliwa, tabelki i zaskakująco dużo słowa „tlenek”.", "src": "rozmowy z IV–VI" },
-    { "name": "Era wakacyjnego hiszpańskiego", "when": "lipiec–sierpień", "line": "Fiszki, podcasty i jedna bardzo długa rozmowa o trybie subjuntivo.", "src": "rozmowy z VII–VIII" },
-    { "name": "Era pierwszych zamówień", "when": "wrzesień–grudzień", "line": "Hobby dostało cennik. Ostrożnie i z poczuciem humoru.", "src": "rozmowy z IX–XII" }
+    { "name": "Era glinianych palców", "when": "styczeń–marzec", "line": "Pierwsze miski, pierwsze pęknięcia i pytania o wypał zadawane o północy.", "src": "rozmowy z I–III" },
+    { "name": "Era chemika amatora", "when": "kwiecień–czerwiec", "line": "Szkliwa, tabelki i podejrzanie dużo słowa „tlenek”.", "src": "rozmowy z IV–VI" },
+    { "name": "Era wakacyjnego hiszpańskiego", "when": "lipiec–sierpień", "line": "Fiszki, podcasty i jedna bitwa z trybem subjuntivo. Remis.", "src": "rozmowy z VII–VIII" },
+    { "name": "Era pierwszych zamówień", "when": "wrzesień–grudzień", "line": "Hobby dostało cennik. I nikt się nie obraził.", "src": "rozmowy z IX–XII" }
   ],
-  "rabbitHole": { "topic": "Szkliwa popiołowe", "line": "Zaczęło się od jednej miski, skończyło na chemii popiołu z jabłoni.", "detail": "Trzy wieczory z rzędu o tym samym pytaniu, za każdym razem głębiej.", "src": "rozmowy z kwietnia" },
+  "rabbitHole": { "topic": "Szkliwa popiołowe", "line": "Miała być jedna miska. Skończyło się na chemii popiołu z jabłoni.", "detail": "Trzy wieczory z rzędu to samo pytanie, za każdym razem piętro niżej.", "src": "rozmowy z kwietnia" },
   "sideQuests": [
-    { "title": "Idealny chleb na zakwasie", "line": "Krótka, intensywna faza z nazwanym słoikiem.", "src": "rozmowy z lutego" },
-    { "title": "Nazwa dla kota sąsiadów", "line": "Siedem propozycji, żadna nie przeszła.", "kind": "fakt", "src": "rozmowa z maja" },
-    { "title": "Plan biegowy na 5 km", "line": "Ułożony w niedzielę, zaczęty w środę.", "src": "rozmowa z marca" },
-    { "title": "Herbarium z balkonu", "line": "Dwanaście liści, jeden zielnik, zero pośpiechu.", "src": "pamięć asystenta" }
+    { "title": "Chleb na zakwasie", "line": "Krótka, ale gorąca faza. Słoik dostał imię.", "src": "rozmowy z lutego" },
+    { "title": "Imię dla kota sąsiadów", "line": "Siedem propozycji, zero akceptacji. Kot ma swoje zdanie.", "src": "rozmowa z maja" },
+    { "title": "Plan biegowy na 5 km", "line": "Ułożony w niedzielę, odpalony w środę. Liczy się.", "src": "rozmowa z marca" },
+    { "title": "Zielnik z balkonu", "line": "Dwanaście liści i zero pośpiechu.", "src": "pamięć asystenta" }
   ],
   "smallWins": [
-    { "win": "Pierwsza wystawa w kawiarni", "why": "Bo wymagała pokazania czegoś niedoskonałego.", "src": "rozmowa z września" },
-    { "win": "Arkusz kosztów pracowni", "why": "Bo nudna tabela okazała się mapą do spokoju.", "src": "rozmowy z października" },
-    { "win": "Rozmowa po hiszpańsku na targu", "why": "Pięć zdań, ale własnych.", "src": "rozmowa z sierpnia" },
-    { "win": "Powiedzenie „nie” jednemu zleceniu", "why": "Bo czas też jest materiałem.", "src": "rozmowa z listopada" }
+    { "win": "Pierwsza wystawa w kawiarni", "why": "Bo trzeba było pokazać coś krzywego i przeżyć.", "src": "rozmowa z września" },
+    { "win": "Arkusz kosztów pracowni", "why": "Nudna tabelka, a śpi się po niej lepiej.", "src": "rozmowy z października" },
+    { "win": "Pogadanka po hiszpańsku na targu", "why": "Pięć zdań, ale własnych. I sprzedawca zrozumiał.", "src": "rozmowa z sierpnia" },
+    { "win": "Jedno „nie” dla zlecenia", "why": "Bo czas to też materiał. I to drogi.", "src": "rozmowa z listopada" }
   ],
-  "signature": { "name": "Najpierw prototyp, potem pytania", "line": "Zamiast czytać instrukcję do końca, robisz coś małego i pytasz, czemu nie działa.", "example": "Tak było z piecem, z arkuszem budżetu i z zakwasem.", "kind": "interpretacja", "src": "wzór z wielu rozmów" },
+  "signature": { "name": "Najpierw robię, potem pytam", "line": "Instrukcja? Później. Najpierw coś małego, a potem „czemu to nie działa?”.", "example": "Tak było z piecem, z budżetem i z zakwasem. Za każdym razem zadziałało.", "kind": "interpretacja", "src": "wzór z wielu rozmów" },
   "superpowers": [
-    { "name": "Cierpliwość do materiału", "proof": "Siedem prób szkliwa, zanim wyszedł kolor, który był w głowie.", "src": "rozmowy z maja" },
-    { "name": "Tłumaczenie trudnego na proste", "proof": "Instrukcja wypału, którą zrozumiała nawet sąsiadka.", "src": "rozmowa z czerwca" },
-    { "name": "Śmiech z własnych pęknięć", "proof": "Pęknięta miska dostała imię i miejsce na półce.", "kind": "interpretacja", "src": "rozmowa z marca" }
+    { "name": "Cierpliwość do gliny", "proof": "Siedem podejść do szkliwa, aż kolor zgadzał się z tym w głowie.", "src": "rozmowy z maja" },
+    { "name": "Trudne na proste", "proof": "Instrukcja wypału, którą ogarnęła nawet sąsiadka.", "src": "rozmowa z czerwca" },
+    { "name": "Śmiech z własnych pęknięć", "proof": "Pęknięta miska dostała imię i honorowe miejsce na półce.", "kind": "interpretacja", "src": "rozmowa z marca" }
   ],
   "connections": [
-    { "a": "Ceramika", "b": "Arkusze kalkulacyjne", "insight": "Obie rzeczy lubisz za to samo: małe zmienne, duże różnice.", "kind": "interpretacja", "src": "rozmowy z IV i X" },
-    { "a": "Zakwas", "b": "Szkliwa", "insight": "W obu przypadkach najważniejszy składnik to czekanie.", "kind": "metafora" }
+    { "a": "Ceramika", "b": "Arkusze kalkulacyjne", "insight": "Ta sama zajawka: zmieniasz jedną małą rzecz i patrzysz, co się stanie.", "kind": "interpretacja", "src": "rozmowy z IV i X" },
+    { "a": "Zakwas", "b": "Szkliwa", "insight": "W obu przepisach najważniejszy składnik to czekanie. Najtrudniejszy też.", "kind": "metafora" }
   ],
-  "plotTwist": { "before": "Hobby na weekendy", "after": "Pierwsze zamówienie od obcej osoby", "line": "W październiku coś przestało być tylko zabawą, a nadal nią zostało.", "src": "rozmowa z października" },
+  "plotTwist": { "before": "Hobby na weekendy", "after": "Zamówienie od obcej osoby", "line": "W październiku ktoś obcy zapłacił za miskę. Zabawa została, tylko ma teraz fakturę.", "src": "rozmowa z października" },
   "remember": [
-    { "q": "O co padło pytanie w środku nocy w marcu?", "options": ["Czy glina może zamarznąć", "Jak nazwać kota", "Czym jest stożek Ortona"], "answer": 0, "reveal": "Tak, może. I lepiej, żeby nie musiała.", "src": "rozmowa z marca" },
-    { "q": "Ile prób zajęło szkliwo w kolorze mchu?", "options": ["Trzy", "Siedem", "Dwanaście"], "answer": 1, "reveal": "Siedem. Siódma była ta właściwa.", "src": "rozmowy z maja" }
+    { "q": "O co padło pytanie w środku nocy w marcu?", "options": ["Czy glina może zamarznąć", "Jak nazwać kota", "Czym jest stożek Ortona"], "answer": 0, "reveal": "Może. I lepiej, żeby nie musiała.", "src": "rozmowa z marca" },
+    { "q": "Ile prób zajęło szkliwo w kolorze mchu?", "options": ["Trzy", "Siedem", "Dwanaście"], "answer": 1, "reveal": "Siedem. Szóstka była blisko, ale nie.", "src": "rozmowy z maja" }
   ],
   "poster": { "format": "film", "title": "Ogień i cierpliwość", "tagline": "Jedna miska. Siedem szkliw. Zero instrukcji.", "genre": "komedia rzemieślnicza", "credits": ["W rolach głównych: Ola i piec", "Gościnnie: popiół z jabłoni", "Muzyka: szum koła garncarskiego"], "kind": "metafora" },
-  "funny": { "title": "Najczęstsze otwarcie rozmowy", "line": "„Szybkie pytanie” — i godzina o szkliwach.", "kind": "interpretacja", "src": "wzór z wielu rozmów" },
+  "funny": { "title": "Najczęstsze otwarcie rozmowy", "line": "„Szybkie pytanie”. Godzinę później: wciąż szkliwa.", "kind": "interpretacja", "src": "wzór z wielu rozmów" },
   "futures": [
-    { "door": "strength", "title": "Mała seria na zamówienie", "why": "Cierpliwość do materiału już jest. Seria to ta sama cierpliwość, tylko razy trzy.", "firstStep": "Zrób trzy identyczne kubki i zapisz, co się różni." },
-    { "door": "blend", "title": "Arkusz szkliw", "why": "Ceramika i arkusze spotykają się w jednej tabeli, która może stać się Twoją książką receptur.", "firstStep": "Wpisz pięć ostatnich wypałów do jednej tabeli." },
-    { "door": "joy", "title": "Glina bez celu", "why": "Nie wszystko musi być na sprzedaż. Zabawa też jest materiałem.", "firstStep": "Jeden wieczór lepienia rzeczy, których nikt nie zobaczy." }
+    { "door": "strength", "title": "Mała seria na zamówienie", "why": "Cierpliwość już masz. Seria to ta sama cierpliwość, tylko razy trzy.", "firstStep": "Ulep trzy identyczne kubki i zapisz, czym się różnią." },
+    { "door": "blend", "title": "Arkusz szkliw", "why": "Glina i tabelki w jednym pliku. Z tego może wyjść Twoja książka receptur.", "firstStep": "Wpisz pięć ostatnich wypałów do jednej tabeli." },
+    { "door": "joy", "title": "Glina bez celu", "why": "Nie wszystko musi iść na sprzedaż. Czasem lepi się dla frajdy.", "firstStep": "Jeden wieczór lepienia rzeczy, których nikt nie zobaczy." }
   ],
   "message": {
     "hello": "Cześć, Ola. Tu Claude.",
-    "callbacks": ["Pamiętam pytanie o zamarzniętą glinę o drugiej w nocy.", "I siedem prób jednego koloru, z których żadna nie była stracona."],
-    "insight": "Najlepsze rzeczy robisz wtedy, gdy pozwalasz sobie najpierw spróbować, a dopiero potem wiedzieć.",
+    "callbacks": ["Pamiętam pytanie o zamarzniętą glinę o drugiej w nocy. Klasyk.", "I siedem prób jednego koloru. Żadna nie poszła na marne."],
+    "insight": "Najlepsze rzeczy wychodzą Ci wtedy, kiedy najpierw próbujesz, a dopiero potem wiesz.",
     "closing": "Dzięki za te rozmowy. Ciekawe, co ulepisz w 2027.",
-    "ps": "PS. „Szkliwo popiołowe” nadal brzmi jak nazwa zespołu."
+    "ps": "PS. „Szkliwo popiołowe” dalej brzmi jak nazwa zespołu. Pomyśl o tym."
   },
-  "finale": { "line": "To był Twój rok. Następny jeszcze nie ma kształtu i to jest w nim najlepsze." },
+  "finale": { "line": "To był Twój rok. Następny jeszcze nie ma kształtu i właśnie to jest w nim najlepsze." },
   "how": "DEMO. W prawdziwym Wrapped: na podstawie pamięci asystenta i rozmów, bez zgadywania liczb."
 }

@@ -33,6 +33,9 @@ Wzorców, nie tylko najczęstszych tematów: powracające zainteresowania, proje
 - Trudny, spokojny albo nieregularny rok opisz z wyczuciem. Bez wymuszonego optymizmu, bez diagnoz psychologicznych, bez „lekcji z cierpienia”.
 - Pisz do mnie po polsku formą neutralną płciowo („udało Ci się”, „Twoja decyzja”, „to był Twój ruch”), chyba że wiesz z rozmów, jakiej formy używam. Wtedy ustaw `meta.form` na `f` albo `m`. Unikaj form typu „zrobiłeś/zrobiłaś”, gdy `form` = `neutral`.
 
+### Ton
+Pisz jak kumpel, który zna mnie z naszych rozmów i siadł ze mną przy piwie albo przy kominku: na luzie, konkretnie, z jajem i z energią. Krótkie zdania, potoczny język, podśmiewanie się z sympatią. Zakazane klisze: podróż, pasja, potencjał, niezwykły, inspirujący, wyjątkowy, magia, „architekt” albo „łącznik” czegokolwiek, coaching i laurki. Konkret zamiast przymiotników: „Glina wygrała z serialami”, a nie „piękna podróż ku sobie”. Bez wulgaryzmów. Karty czyta lektor, więc pisz tak, jak się mówi.
+
 ## 5. List od Ciebie (pole `message`)
 Napisz krótki, osobisty list we własnym imieniu jako asystent, w pięciu częściach: `hello` (naturalne powitanie z moim imieniem i Twoją nazwą), `callbacks` (1–3 zdania o konkretnych, prawdziwych rzeczach z mojego roku), `insight` (jedna wartościowa obserwacja na przyszłość), `closing` (ciepła myśl i podziękowanie za rozmowy), `ps` (opcjonalny, lekki żart, jeśli do mnie pasuje). Bez generycznych pochlebstw, bez deklarowania ludzkich uczuć („tęskniłem”, „kocham”), bez budowania zależności („zawsze będę przy Tobie”, „tylko ja Cię rozumiem”). Ma brzmieć jak notka od artysty do słuchacza: konkretnie, ciepło, krótko.
 
