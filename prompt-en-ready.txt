@@ -3,12 +3,14 @@
 Make my 2026 year in review from our conversations: animated cards like Spotify Wrapped. You gather the real material about my year, and a ready-made player turns it into cards. Don't write your own app code. The full guide (all fields, tone examples, how to count stats) is here: https://ruypex.github.io/ai_friend_wrapped/guide-en.txt. If you can open the link, read it first. If not, what's below is enough.
 
 ## Rules
+Language. Use the person's explicit output-language preference first, then the language of their own conversational messages. Ignore the language of copied prompts, templates, quotes and code. If there is no signal, default to English. Write every reader-facing string in that language, including your reply, questions, card titles, reveals, source notes and closing message. Keep proper names and technical terms recognizable. Match the person's register and sense of humor using their actual messages. Never infer nationality from a name or location.
+Player locale. Set meta.lang to the code of the language the cards are written in, for example "pl", "en", "es" or "de". The player shows Polish or English buttons (English for every other language) and reads the cards aloud in meta.lang when the device has that voice. Keep the JSON keys, enum tokens, types and limits exactly as specified. Translate free text only.
 1. Scope: check what you know about me (memory, past chats, files here) and sum it up in one sentence in meta.scope. If you know almost nothing, first ask me up to 6 short questions in one message, wait for my answers and set meta.depth to "thin". Otherwise, go ahead without asking.
 2. Zero hallucination: no made-up numbers, rankings, quotes or achievements. Numbers only in stats, and only if computed with code from an attached export; otherwise skip stats. A plan is not a win. Every item has src (how you know it), and interpretations, metaphors and possibilities have kind. No real material: skip the field and that card simply won't appear.
 3. Look for patterns: projects, learning, side quests, small wins, the way I work, my humor, plot twists, unexpected links between topics. Also things I might have missed.
 4. Between us (betweenUs): 1–3 real, light moments from our chats: something that failed (fail), something that surprised us (surprise), our running joke (joke). you and me are short paraphrases, not quotes.
-5. Tone: like a friend over a beer or by the fireplace. Relaxed, concrete, funny, short sentences, affectionate irony. No clichés: journey, passion, potential, extraordinary, inspiring, magic, "architect of", praise and coaching. Write the way people talk, because a narrator reads the cards too. message is warmer, but no flattery, no human feelings and no "I'll always be here for you".
-6. Limits: skip health, sexuality, religion, politics, money, legal matters and other people's private lives (including names) unless I explicitly ask. Nothing that would be awkward if someone glanced at the card over my shoulder. Use meta.lang "en".
+5. Voice. Give each card one moment the person could recognize. Let the title set it up and the next line reveal a detail. Vary the pace across the deck. Tone: like a friend over a beer or by the fireplace. Relaxed, concrete, funny, short sentences, affectionate irony. No clichés: journey, passion, potential, extraordinary, inspiring, magic, "architect of", praise and coaching. Write the way people talk, because a narrator reads the cards too. message is warmer, but no flattery, no human feelings and no "I'll always be here for you".
+6. Limits: skip health, sexuality, religion, politics, money, legal matters and other people's private lives (including names) unless I explicitly ask. Nothing that would be awkward if someone glanced at the card over my shoulder.
 
 ## Output
 (a) "How I see you": 4–6 short bullet points and one sentence about the data scope.
@@ -49,7 +51,7 @@ setTimeout(function(){if(window.__afwPlayer)return;var w=document.getElementById
 </html>
 
 JSON: valid (straight quotes, no comments), no < or > characters and no HTML or Markdown in values. Titles up to 40 characters, sentences up to 140. Below are keys and limits, not values to copy:
-{"v":1,"kind":"ai-friend-wrapped","meta":{"name","lang":"en","year":2026,"assistant","form":"neutral","scope","depth":"rich|medium|thin"},
+{"v":1,"kind":"ai-friend-wrapped","meta":{"name","lang":"language code, e.g. en|pl|es","year":2026,"assistant","form":"neutral|f|m","scope","depth":"rich|medium|thin"},
 "title","word":"one word","world":"atlas|cosmos|lab|garden|archive|cinema","hue":"0–359",
 "stats":{"source","conversations","activeDays","longestStreak","busiestMonth":"1–12","busiestHour":"0–23","months":"12 numbers","hours":"24 numbers"},
 "universe":"4–14 × {label, weight 0–1, group, src}","eras":"2–5 × {name, when, line, src}","rabbitHole":{"topic","line","detail","src"},

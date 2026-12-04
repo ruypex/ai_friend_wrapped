@@ -1,6 +1,6 @@
 # Ultrakrótki prompt: AI Friend Wrapped 2026
 
-**Domyślna droga od 2.0.** Osoba wkleja 3 zdania, a asystent otwiera instrukcję ze strony i robi resztę. Build składa instrukcję z [jeden-prompt.md](jeden-prompt.md) i [przewodnik.md](przewodnik.md) do `docs/instrukcja.txt` (PL) oraz z [prompt-en.md](prompt-en.md) i [guide-en.md](guide-en.md) do `docs/instructions-en.txt` (EN). Gdy Pages nie odpowiada, asystent bierze tę samą instrukcję z jsDelivr (`{{MIRROR}}`, kopia katalogu `docs/` z gałęzi main). Gdy czat nie ma internetu, mówi, co włączyć. Pełny prompt zostaje na stronie tylko jako ręczny zapas, krótki prompt do niego nie odsyła.
+**Domyślna droga od 2.0.** Osoba wkleja 3 zdania, a asystent otwiera instrukcję ze strony i robi resztę. Od 2.0.1 jest jedna instrukcja: build składa ją z [prompt-en.md](prompt-en.md) i [guide-en.md](guide-en.md) i zapisuje pod dwoma adresami, `docs/instructions-en.txt` i `docs/instrukcja.txt`. Jest po angielsku, ale każe pisać karty w języku, którym osoba naprawdę rozmawia (polski, angielski, hiszpański…). Odtwarzacz ma przyciski po polsku albo angielsku, a lektor czyta w języku kart (`meta.lang`). Gdy Pages nie odpowiada, asystent bierze tę samą instrukcję z jsDelivr (`{{MIRROR}}`, kopia katalogu `docs/` z gałęzi main). Gdy czat nie ma internetu, mówi, co włączyć. Pełny prompt zostaje na stronie tylko jako ręczny zapas, krótki prompt do niego nie odsyła.
 
 Polski:
 

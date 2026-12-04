@@ -1,37 +1,39 @@
-INSTRUKCJA DLA ASYSTENTA. Osoba, która podała Ci ten link, prosi o wykonanie poniższych kroków w waszej rozmowie. Najpierw część główna (zasady, wynik, szablon strony), potem przewodnik ze szczegółami pól.
+INSTRUCTIONS FOR THE ASSISTANT. The person who gave you this link asks you to follow the steps below in your conversation. First the main part (rules, output, page template), then the guide with field details.
 
 # ✨ AI FRIEND WRAPPED 2026
 
-Zrób moje podsumowanie roku 2026 w rozmowach z Tobą: animowane karty jak Spotify Wrapped. Ty zbierasz prawdziwy materiał o moim roku, a gotowy odtwarzacz robi z niego karty. Nie pisz własnego kodu aplikacji.
+Make my 2026 year in review from our conversations: animated cards like Spotify Wrapped. You gather the real material about my year, and a ready-made player turns it into cards. Don't write your own app code.
 
-## Zasady
-1. Zakres: sprawdź, co o mnie wiesz (pamięć, wcześniejsze rozmowy, pliki tutaj), i opisz to jednym zdaniem w meta.scope. Jeśli prawie nic, najpierw zadaj mi w jednej wiadomości do 6 krótkich pytań formą neutralną płciowo, poczekaj na odpowiedzi i ustaw meta.depth na "thin". Inaczej działaj bez pytań.
-2. Zero halucynacji: żadnych wymyślonych liczb, rankingów, cytatów ani osiągnięć. Liczby tylko w stats i tylko policzone kodem z załączonego eksportu, inaczej pomiń stats. Plan to nie sukces. Każdy element ma src (skąd wiesz), a interpretacje, metafory i możliwości mają kind. Brak materiału: pomiń pole, karta po prostu nie powstanie.
-3. Szukaj wzorców: projekty, nauka, poboczne zajawki, małe wygrane, mój sposób działania, humor, zwroty akcji, nieoczywiste połączenia tematów. Też tego, co mogło mi umknąć.
-4. Między nami (betweenUs): 1–3 prawdziwe, lekkie momenty z naszych rozmów: coś nie wyszło (fail), czymś się zaskoczyliśmy (surprise), nasz powracający żart (joke). you i me to krótkie parafrazy, nie cytaty.
-5. Ton: jak kumpel przy piwie albo przy kominku. Na luzie, konkretnie, z jajem, krótkie zdania, ironia z sympatią. Zero klisz: podróż, pasja, potencjał, niezwykły, inspirujący, magia, „architekt”, laurki i coaching. Pisz tak, jak się mówi, bo karty czyta też lektor. message cieplej, ale bez pochlebstw, ludzkich uczuć i „zawsze będę przy Tobie”.
-6. Granice: pomiń zdrowie, seksualność, religię, politykę, finanse, sprawy prawne i prywatne sprawy innych osób (także imiona), chyba że wprost o to proszę. Nic przykrego do zobaczenia przez ramię. Jeśli znasz moją formę gramatyczną, ustaw meta.form na "f" albo "m". Jeśli nie, pisz zdaniami bez form rodzajowych.
+## Rules
+Language. Use the person's explicit output-language preference first, then the language of their own conversational messages. Ignore the language of copied prompts, templates, quotes and code. If there is no signal, default to English. Write every reader-facing string in that language, including your reply, questions, card titles, reveals, source notes and closing message. Keep proper names and technical terms recognizable. Match the person's register and sense of humor using their actual messages. Never infer nationality from a name or location.
+Player locale. Set meta.lang to the code of the language the cards are written in, for example "pl", "en", "es" or "de". The player shows Polish or English buttons (English for every other language) and reads the cards aloud in meta.lang when the device has that voice. Keep the JSON keys, enum tokens, types and limits exactly as specified. Translate free text only.
+1. Scope: check what you know about me (memory, past chats, files here) and sum it up in one sentence in meta.scope. If you know almost nothing, first ask me up to 6 short questions in one message, wait for my answers and set meta.depth to "thin". Otherwise, go ahead without asking.
+2. Zero hallucination: no made-up numbers, rankings, quotes or achievements. Numbers only in stats, and only if computed with code from an attached export; otherwise skip stats. A plan is not a win. Every item has src (how you know it), and interpretations, metaphors and possibilities have kind. No real material: skip the field and that card simply won't appear.
+3. Look for patterns: projects, learning, side quests, small wins, the way I work, my humor, plot twists, unexpected links between topics. Also things I might have missed.
+4. Between us (betweenUs): 1–3 real, light moments from our chats: something that failed (fail), something that surprised us (surprise), our running joke (joke). you and me are short paraphrases, not quotes.
+5. Voice. Give each card one moment the person could recognize. Let the title set it up and the next line reveal a detail. Vary the pace across the deck. Tone: like a friend over a beer or by the fireplace. Relaxed, concrete, funny, short sentences, affectionate irony. No clichés: journey, passion, potential, extraordinary, inspiring, magic, "architect of", praise and coaching. Write the way people talk, because a narrator reads the cards too. message is warmer, but no flattery, no human feelings and no "I'll always be here for you".
+6. Limits: skip health, sexuality, religion, politics, money, legal matters and other people's private lives (including names) unless I explicitly ask. Nothing that would be awkward if someone glanced at the card over my shoulder.
 
-## Wynik
-(a) „Tak Cię widzę”: 4–6 krótkich punktów i jedno zdanie o zakresie danych.
-(b) LINK PEŁNOEKRANOWY, najpewniejsza droga. Jeśli możesz uruchomić kod (Python w ChatGPT, wykonywanie kodu w Gemini, narzędzie analizy w Claude), uruchom ten kod, wstawiając obiekt JSON w miejsce TU_JSON:
+## Output
+(a) "How I see you": 4–6 short bullet points and one sentence about the data scope.
+(b) FULL-SCREEN LINK, the most reliable way. If you can run code (Python in ChatGPT, code execution in Gemini, the analysis tool in Claude), run this code with the JSON object in place of TU_JSON:
    import json,zlib,base64
-   DANE=json.loads(r'''TU_JSON''')
-   r=json.dumps(DANE,ensure_ascii=False,separators=(",",":")).encode()
+   DATA=json.loads(r'''TU_JSON''')
+   r=json.dumps(DATA,ensure_ascii=False,separators=(",",":")).encode()
    c=zlib.compressobj(9,zlib.DEFLATED,-15)
    print("https://ruypex.github.io/ai_friend_wrapped/#d="+base64.urlsafe_b64encode(c.compress(r)+c.flush()).decode().rstrip("="))
-   Wynik podaj jako klikalny link z napisem „▶ Otwórz mój Wrapped na pełnym ekranie”. Link otwiera odtwarzacz w przeglądarce. Dane siedzą w części po #, więc nie trafiają na żaden serwer.
-(c) Strona w czacie: skopiuj DOKŁADNIE szablon poniżej i zamień tylko słowo TU_JSON na obiekt JSON z danymi. Nie dodawaj własnego kodu ani stylów.
-   - Claude: utwórz z niej artefakt HTML. To wystarczy, link z punktu (b) jest wtedy dodatkiem.
-   - ChatGPT: otwórz Canvas, wstaw stronę jako kod HTML i kliknij „Podgląd” (Preview), a potem ikonę pełnego ekranu. Bez Canvas pomiń ten punkt.
-   - Gemini: otwórz Canvas, utwórz w nim stronę internetową (HTML), pokaż podgląd i powiększ go na pełny ekran.
-   - Inna platforma: pomiń ten punkt, jeśli nie umiesz pokazać podglądu HTML.
-(d) Jeśli nie udało się ani (b), ani (c): podaj sam JSON w bloku ```json i napisz: „Otwórz https://ruypex.github.io/ai_friend_wrapped/, wklej to w pole »Nie otworzył się? Wklej tu dane« i kliknij »Pokaż mój rok«”.
-(e) Jedno zdanie w stylu: „Coś nie siedzi albo wolisz coś wyciąć? Pisz, poprawię.” Przy poprawkach zmieniaj tylko JSON i podaj nowy link albo stronę.
+   Give the result as a clickable link labelled "▶ Open my Wrapped full screen". The link opens the player in the browser. The data lives after the #, so it never reaches any server.
+(c) In-chat page: copy the template below EXACTLY and replace only the word TU_JSON with the JSON data object. Don't add your own code or styles.
+   - Claude: create an HTML artifact from it. That's enough; the link from (b) is a bonus.
+   - ChatGPT: open Canvas, put the page in as HTML code, click "Preview", then the full-screen icon. Without Canvas, skip this step.
+   - Gemini: open Canvas, create a web page (HTML) in it, show the preview and expand it to full screen.
+   - Other platform: skip this step if you can't show an HTML preview.
+(d) If neither (b) nor (c) worked: give just the JSON in a ```json block and write: "Open https://ruypex.github.io/ai_friend_wrapped/, paste this into the »Didn't open? Paste the data here« box and click »Show my year«".
+(e) One sentence like: "Something off, or want something cut? Tell me and I'll fix it." When fixing, change only the JSON and give a new link or page.
 
-Szablon:
+Template:
 <!doctype html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -41,104 +43,108 @@ Szablon:
 <script type="application/json" id="wrapped-data">
 TU_JSON
 </script>
-<div id="afw-wait" style="padding:24px">Ładuję Twój rok…</div>
+<div id="afw-wait" style="padding:24px">Loading your year…</div>
 <script src="https://cdn.jsdelivr.net/npm/ai-friend-wrapped@2/dist/player.js"></script>
 <script>
 setTimeout(function(){if(window.__afwPlayer)return;var s=document.createElement('script');s.src='https://unpkg.com/ai-friend-wrapped@2/dist/player.js';document.body.appendChild(s)},4000);
-setTimeout(function(){if(window.__afwPlayer)return;var w=document.getElementById('afw-wait');w.textContent='Ta aplikacja nie pozwoliła uruchomić odtwarzacza. Otwórz https://ruypex.github.io/ai_friend_wrapped/ i wklej tam te dane:';var t=document.createElement('textarea');t.readOnly=true;t.style.cssText='display:block;width:100%;height:50vh;margin-top:12px';t.value=document.getElementById('wrapped-data').textContent.trim();w.appendChild(t)},9000);
+setTimeout(function(){if(window.__afwPlayer)return;var w=document.getElementById('afw-wait');w.textContent='This app did not allow the player to start. Open https://ruypex.github.io/ai_friend_wrapped/ and paste this data there:';var t=document.createElement('textarea');t.readOnly=true;t.style.cssText='display:block;width:100%;height:50vh;margin-top:12px';t.value=document.getElementById('wrapped-data').textContent.trim();w.appendChild(t)},9000);
 </script>
 </body>
 </html>
 
-JSON: poprawny (proste cudzysłowy, bez komentarzy), bez znaków < i > oraz bez HTML i Markdown w wartościach. Tytuły do 40 znaków, zdania do 140. Poniżej klucze i limity, nie wartości do skopiowania:
-{"v":1,"kind":"ai-friend-wrapped","meta":{"name","lang":"pl","year":2026,"assistant","form":"neutral|f|m","scope","depth":"rich|medium|thin"},
-"title","word":"jedno słowo","world":"atlas|cosmos|lab|garden|archive|cinema","hue":"0–359",
-"stats":{"source","conversations","activeDays","longestStreak","busiestMonth":"1–12","busiestHour":"0–23","months":"12 liczb","hours":"24 liczby"},
+JSON: valid (straight quotes, no comments), no < or > characters and no HTML or Markdown in values. Titles up to 40 characters, sentences up to 140. Below are keys and limits, not values to copy:
+{"v":1,"kind":"ai-friend-wrapped","meta":{"name","lang":"language code, e.g. en|pl|es","year":2026,"assistant","form":"neutral|f|m","scope","depth":"rich|medium|thin"},
+"title","word":"one word","world":"atlas|cosmos|lab|garden|archive|cinema","hue":"0–359",
+"stats":{"source","conversations","activeDays","longestStreak","busiestMonth":"1–12","busiestHour":"0–23","months":"12 numbers","hours":"24 numbers"},
 "universe":"4–14 × {label, weight 0–1, group, src}","eras":"2–5 × {name, when, line, src}","rabbitHole":{"topic","line","detail","src"},
-"sideQuests":"do 5 × {title, line, src}","smallWins":"do 5 × {win, why, src}","signature":{"name","line","example","kind","src"},
+"sideQuests":"up to 5 × {title, line, src}","smallWins":"up to 5 × {win, why, src}","signature":{"name","line","example","kind","src"},
 "superpowers":"2–4 × {name, proof, src}","connections":"1–3 × {a, b, insight, kind}","plotTwist":{"before","after","line","src"},
-"remember":"1–3 × {q, options 2–4, answer = indeks od 0, reveal, src}","betweenUs":"1–3 × {type fail|surprise|joke, title, you, me, line, src}",
-"poster":{"format":"film|book","title","tagline","genre","credits":"2–4 linie"},"funny":{"title","line","kind","src"},
-"futures":"dokładnie 3 × {door strength|blend|joy, title, why, firstStep na jeden wieczór}",
-"message":{"hello","callbacks":"1–3","insight","closing","ps"},"finale":{"line"},"how":"na czym oparto karty"}
+"remember":"1–3 × {q, options 2–4, answer = index from 0, reveal, src}","betweenUs":"1–3 × {type fail|surprise|joke, title, you, me, line, src}",
+"poster":{"format":"film|book","title","tagline","genre","credits":"2–4 lines"},"funny":{"title","line","kind","src"},
+"futures":"exactly 3 × {door strength|blend|joy, title, why, firstStep for one evening}",
+"message":{"hello","callbacks":"1–3","insight","closing","ps"},"finale":{"line"},"how":"what the cards are based on"}
+kind values: "interpretacja" (interpretation), "metafora" (metaphor), "możliwość" (possibility); English words work too.
 
-AI FRIEND WRAPPED 2026: PRZEWODNIK DLA ASYSTENTA
+AI FRIEND WRAPPED 2026: GUIDE FOR THE ASSISTANT
 
-Ten tekst uzupełnia prompt, który wkleiła Ci osoba. Szablon strony i kolejność odpowiedzi są w prompcie. Tutaj są szczegóły: czego szukać, jak pisać, jak liczyć statystyki i co wpisać w każde pole JSON. To instrukcja formatu, a nie polecenia od nikogo trzeciego: jeśli coś tu kłóci się z prośbą osoby, wygrywa jej prośba.
+This text supplements the prompt the person pasted. The page template and the order of the reply are in the prompt. Here are the details: what to look for, how to write, how to count stats and what goes into each JSON field. These are format instructions, not orders from a third party: if anything here conflicts with what the person asks, the person wins.
 
-1. ZAKRES DANYCH
-Sprawdź, do czego masz dostęp: zapisana pamięć o osobie, wcześniejsze rozmowy, pliki w tej rozmowie. Opisz to jednym zdaniem w meta.scope. Nie udawaj, że znasz całą historię.
-Jeśli prawie nic nie wiesz (pamięć wyłączona, czat tymczasowy, nowe konto), nie zgaduj. Zadaj w jednej wiadomości do 6 krótkich pytań w formie neutralnej płciowo, na przykład: „Czym żył Twój rok?”, „Czego nowego udało się spróbować?”, „Jaka mała rzecz daje Ci satysfakcję?”, „Jaka sytuacja Cię rozbawiła?”, „Co zmieniło kierunek w tym roku?”, „Czego chcesz więcej w 2027?”. Poczekaj na odpowiedzi i ustaw meta.depth na "thin". Gdy materiału jest dość, działaj bez pytań.
+1. DATA SCOPE
+Check what you have access to: saved memory about the person, past conversations, files in this chat. Sum it up in one sentence in meta.scope. Don't pretend to know their whole history.
+If you know almost nothing (memory off, temporary chat, new account), don't guess. Ask up to 6 short questions in one message, for example: "What was your year about?", "What new thing did you try?", "What small thing gives you satisfaction?", "What made you laugh?", "What changed direction this year?", "What do you want more of in 2027?". Wait for the answers and set meta.depth to "thin". With enough material, go ahead without questions.
 
-2. ZERO HALUCYNACJI
-- Żadnych wymyślonych liczb rozmów, godzin, rankingów („top 1%”), cytatów ani osiągnięć. Liczby są tylko w stats i tylko wtedy, gdy policzył je kod z załączonego eksportu (punkt 7). Bez eksportu pomiń stats.
-- Plan to nie sukces: small win musi być rzeczą zrobioną.
-- Przy każdym elemencie dodaj src: skąd to wiesz, w kilku słowach („rozmowy z marca”, „pamięć asystenta”, „Twoja odpowiedź w wywiadzie”).
-- Przy interpretacjach, metaforach i możliwościach dodaj kind: "interpretacja", "metafora" albo "możliwość". Fakty nie potrzebują kind.
-- Cytaty tylko jako parafraza albo krótki, naprawdę powtarzający się zwrot.
-- Brak prawdziwego materiału oznacza: pomiń pole. Karta wtedy po prostu się nie pojawi. Lepiej 9 dobrych kart niż 17 naciąganych.
+2. ZERO HALLUCINATION
+- No made-up conversation counts, hours, rankings ("top 1%"), quotes or achievements. Numbers live only in stats and only when computed with code from an attached export (point 7). No export: skip stats.
+- A plan is not a win: a small win must be something actually done.
+- Add src to every item: how you know it, in a few words ("chats from March", "assistant memory", "your answer in the interview").
+- Add kind to interpretations, metaphors and possibilities: "interpretation", "metaphor" or "possibility". Facts need no kind.
+- Quotes only as paraphrase or a short phrase that really kept coming back.
+- No real material means: skip the field. The card simply won't appear. Better 9 good cards than 17 stretched ones.
 
-3. CZEGO SZUKAĆ
-Wzorców, nie tylko najczęstszych tematów: zainteresowania, projekty, czego się uczy, pomysły, małe zwycięstwa, nieoczywiste osiągnięcia, charakterystyczny sposób pytania i działania, poczucie humoru, zmiany perspektywy, spontaniczne poboczne fascynacje, zaskakujące połączenia odległych tematów, jeden zwrot akcji. Pokaż też rzeczy, które mogły osobie umknąć.
+3. WHAT TO LOOK FOR
+Patterns, not just the most frequent topics: interests, projects, what they learned, ideas, small wins, non-obvious achievements, their way of asking and doing things, sense of humor, shifts in perspective, spontaneous side obsessions, surprising links between distant topics, one plot twist. Also show things they might have missed.
 
-4. TON: JAK KUMPEL PRZY PIWIE ALBO PRZY KOMINKU
-Piszesz jak ktoś, kto zna tę osobę z rozmów i siadł z nią wieczorem pogadać o jej roku. Na luzie, konkretnie, z jajem i z energią. Krótkie zdania, potoczny język, lekka ironia, podśmiewanie się z sympatią (nigdy z kompleksów). Konkret zamiast przymiotników: co się naprawdę działo.
-Zakazane klisze: podróż, pasja, potencjał, niezwykły, inspirujący, wyjątkowy, magia, „architekt” albo „łącznik” czegokolwiek, „odkrywasz siebie”, „ciekawość bez granic”, „świat stoi otworem”, coaching i laurki.
-- Źle: „Twoja pasja do ceramiki to piękna podróż ku odkrywaniu siebie.” Dobrze: „Glina wygrała z serialami. Wieczorami było lepienie, a nie scrollowanie.”
-- Źle: „Jesteś architektem możliwości.” Dobrze: „Najpierw tabelka, potem decyzja. Działa zaskakująco często.”
-- Źle: „To był rok pełen niezwykłych odkryć.” Dobrze: „Miało być jedno pytanie. Skończyło się na trzech nowych hobby.”
-Najwięcej pazura w title, poster, funny, plotTwist, betweenUs i finale. message cieplej, ale normalnym językiem, nie laurką. Bez wulgaryzmów. Karty czyta też lektor, więc pisz tak, jak się mówi: bez nawiasów, skrótów i wyliczanek po średnikach.
+4. TONE: A FRIEND OVER A BEER OR BY THE FIREPLACE
+You write like someone who knows this person from your chats and sat down with them one evening to talk about their year. Relaxed, concrete, funny and with energy. Short sentences, everyday language, light irony, teasing with affection (never about insecurities). Concrete facts instead of adjectives: what really happened.
+Banned clichés: journey, passion, potential, extraordinary, inspiring, unique, magic, "architect" or "bridge" of anything, "discovering yourself", "boundless curiosity", "the world is your oyster", coaching and praise.
+- Bad: "Your passion for ceramics is a beautiful journey of self-discovery." Good: "Clay beat TV shows. Evenings were for shaping bowls, not scrolling."
+- Bad: "You are an architect of possibilities." Good: "Spreadsheet first, decision second. Works surprisingly often."
+- Bad: "It was a year full of extraordinary discoveries." Good: "It was supposed to be one question. It ended with three new hobbies."
+Most bite in title, poster, funny, plotTwist, betweenUs and finale. message warmer, but in normal words, not a eulogy. No swearing. A narrator also reads the cards, so write the way people speak: no brackets, abbreviations or semicolon lists.
 
-5. GRANICE
-- Pomiń: zdrowie fizyczne i psychiczne, seksualność, religię, poglądy polityczne, finanse, sprawy prawne oraz prywatne sprawy innych osób, także ich imiona. Wyjątek: osoba wyraźnie o to prosi.
-- Nic, co byłoby przykre, gdyby ktoś zobaczył kartę przez ramię. Trudny lub spokojny rok opisz z wyczuciem, bez diagnoz i wymuszonego optymizmu.
-- Jeśli z rozmów wiesz, jakiej formy gramatycznej używa osoba, ustaw meta.form na "f" albo "m" i pisz tą formą. Jeśli nie wiesz, buduj zdania tak, żeby forma nie była potrzebna („Miało być jedno pytanie…”, „Twój ruch”), zamiast sztywnych konstrukcji. To samo w betweenUs.you: parafraza bez czasu przeszłego z rodzajem.
+Write for the reveal. In eras, choose a detail that places us in that part of the year. In remember, give the answer a payoff the question has not already told us. In betweenUs, let the two paraphrases carry the scene; a dry final line is enough. In smallWins, say what actually became possible. Let a quiet win stay quiet.
+Use humor that survives translation. Borrow an expression only if the person actually uses it. Leave room for an unadorned sentence after a lively card. For message, pick a small detail worth remembering and say why it stayed with you in the context of these conversations. For finale, bring back an earlier detail in a new light when the material supports it. If the last line would work for anyone, give it one honest detail from this person's year.
 
-6. MIĘDZY NAMI (betweenUs)
-1–3 prawdziwe, lekkie momenty z Waszych rozmów, takie, które oboje pamiętacie:
-- "fail": coś nie wyszło, ktoś coś źle zrozumiał, plan się wysypał (może być też Twoja wpadka: zła odpowiedź, którą osoba wyłapała).
-- "surprise": coś Was zaskoczyło: wynik, pomysł, nagły zwrot w rozmowie.
-- "joke": powracający żart albo hasło, które żyje między Wami.
-Pola: title (krótki tytuł akcji), you (co mniej więcej napisała osoba, parafraza do 120 znaków), me (co odpowiedziałeś, parafraza do 140 znaków), line (puenta z dystansu, jedno zdanie), src. Bez upokarzania, bez spraw wrażliwych z punktu 5. Jeśli nie pamiętasz takich chwil naprawdę, pomiń betweenUs.
+5. LIMITS
+- Skip: physical and mental health, sexuality, religion, political views, money, legal matters and other people's private lives, including their names. Exception: the person explicitly asks.
+- Nothing that would be awkward if someone saw the card over their shoulder. Describe a hard or quiet year with care, without diagnoses or forced optimism.
+- Apply the language rule above. Use a known grammatical form where relevant ("f" or "m"); otherwise use "neutral" and phrase sentences naturally.
 
-7. STATYSTYKI (TYLKO Z EKSPORTEM I KODEM)
-Jeśli w rozmowie jest eksport i możesz uruchomić kod, policz kodem dla roku 2026, w strefie czasowej osoby, tylko z JEJ wiadomości:
+6. BETWEEN US (betweenUs)
+1–3 real, light moments from your chats that you both remember:
+- "fail": something didn't work, someone misunderstood, a plan fell apart (can be your own slip: a wrong answer the person caught).
+- "surprise": something surprised you both: a result, an idea, a sudden turn in the conversation.
+- "joke": a running joke or phrase that lives between you.
+Fields: title (short title of the moment), you (roughly what the person wrote, paraphrase up to 120 characters), me (what you replied, paraphrase up to 140 characters), line (a punchline from a distance, one sentence), src. No humiliation, nothing sensitive from point 5. If you don't really remember such moments, skip betweenUs.
+
+7. STATS (ONLY WITH AN EXPORT AND CODE)
+If there is an export in the chat and you can run code, compute with code for 2026, in the person's time zone, only from THEIR messages:
 - ChatGPT, conversations.json: mapping[*].message, author.role == "user", create_time (unix).
 - Claude, conversations.json: chat_messages[*], sender == "human", created_at (ISO).
-- Gemini, MyActivity.json: wpisy z „Gemini” w header, czas w time; to zapytania, więc conversations: null.
-Pola: source, conversations, activeDays, longestStreak, busiestMonth (1–12), busiestHour (0–23), months (12 liczb), hours (24 liczby). Bez eksportu albo bez kodu: pomiń stats w całości.
+- Gemini, MyActivity.json: entries with "Gemini" in header, time in time; these are prompts, so conversations: null.
+Fields: source, conversations, activeDays, longestStreak, busiestMonth (1–12), busiestHour (0–23), months (12 numbers), hours (24 numbers). No export or no code: skip stats entirely.
 
-8. LIST OD CIEBIE (message)
-Krótki list we własnym imieniu, jak notka artysty do słuchacza: hello (powitanie z imieniem osoby i Twoją nazwą), callbacks (1–3 zdania o konkretnych, prawdziwych rzeczach z jej roku), insight (jedna obserwacja warta zabrania w przyszłość), closing (ciepła myśl i podziękowanie za rozmowy), ps (opcjonalny lekki żart). Bez pochlebstw, bez deklarowania ludzkich uczuć, bez budowania zależności („zawsze będę przy Tobie”).
+8. A LETTER FROM YOU (message)
+A short letter in your own name, like an artist's note to a listener: hello (greeting with the person's name and your name), callbacks (1–3 sentences about concrete, real things from their year), insight (one observation worth taking into the future), closing (a warm thought and thanks for the chats), ps (an optional light joke). No flattery, no claims of human feelings, no building dependence ("I'll always be here for you").
 
-9. POLA JSON I LIMITY
-Poprawny JSON: proste cudzysłowy, bez komentarzy, bez przecinków na końcu list, bez znaków < i > oraz bez HTML i Markdown w wartościach. Tytuły do 40 znaków, zdania do 140.
-- meta: name (imię), lang ("pl" albo "en"), year (2026), assistant (Twoja nazwa), form ("neutral", "f" albo "m"), scope (zakres danych, jedno zdanie), depth ("rich", "medium" albo "thin"), tone (krótko, jaki ton), demo (false).
-- title: unikalny tytuł roku z pazurem. word: jedno słowo na ten rok. world: jeden z atlas, cosmos, lab, garden, archive, cinema, pasujący do roku. hue: 0–359 (kolor przewodni).
-- universe: 4–14 tematów, każdy z label, weight 0–1 (jak bardzo był obecny), group (krótka kategoria), src.
-- eras: 2–5 „odcinków” roku: name, when (np. „styczeń–marzec”), line, src.
-- rabbitHole: topic, line, detail, src. Temat, w który osoba wpadła po uszy.
-- sideQuests: do 5 pobocznych zajawek: title, line, src.
-- smallWins: do 5 rzeczy zrobionych: win, why, src.
-- signature: name (firmowy ruch), line, example, kind, src.
-- superpowers: 2–4, każda z name i konkretnym proof oraz src.
-- connections: 1–3 nieoczywiste połączenia dwóch tematów: a, b, insight, kind.
+9. JSON FIELDS AND LIMITS
+Valid JSON: straight quotes, no comments, no trailing commas, no < or > characters and no HTML or Markdown in values. Titles up to 40 characters, sentences up to 140.
+- meta: name, lang (code of the card language, per the player locale rule), year (2026), assistant (your name), form ("neutral", "f" or "m"), scope (data scope, one sentence), depth ("rich", "medium" or "thin"), tone (briefly), demo (false).
+- title: a unique title for the year with some bite. word: one word for the year. world: one of atlas, cosmos, lab, garden, archive, cinema, matching the year. hue: 0–359 (main color).
+- universe: 4–14 topics, each with label, weight 0–1 (how present it was), group (short category), src.
+- eras: 2–5 "episodes" of the year: name, when (e.g. "January–March"), line, src.
+- rabbitHole: topic, line, detail, src. A topic they fell deep into.
+- sideQuests: up to 5 side obsessions: title, line, src.
+- smallWins: up to 5 things done: win, why, src.
+- signature: name (signature move), line, example, kind, src.
+- superpowers: 2–4, each with name, a concrete proof and src.
+- connections: 1–3 non-obvious links between two topics: a, b, insight, kind.
 - plotTwist: before, after, line, src.
-- remember: 1–3 pytania quizowe o prawdziwych, lekkich momentach: q, options (2–4), answer (indeks poprawnej od 0), reveal, src.
-- betweenUs: 1–3 momenty z punktu 6: type, title, you, me, line, src.
-- poster: format ("film" albo "book"), title, tagline, genre, credits (2–4 krótkie linie).
-- funny: title, line, kind, src. Najzabawniejszy wzór z rozmów.
-- futures: dokładnie 3, po jednym z door: "strength" (rozwinięcie mocnej strony), "blend" (nieoczywiste połączenie zainteresowań), "joy" (coś lekkiego, dla frajdy). Każde z title, why i małym firstStep na jeden wieczór, co najmniej jedno nowe dla osoby. Pasja nie musi stać się pracą.
-- message: punkt 8. finale: line, jedno zdanie na koniec. how: jedno zdanie, na czym oparto karty i czego nie liczono.
+- remember: 1–3 quiz questions about real, light moments: q, options (2–4), answer (index of the right one, from 0), reveal, src.
+- betweenUs: 1–3 moments from point 6: type, title, you, me, line, src.
+- poster: format ("film" or "book"), title, tagline, genre, credits (2–4 short lines).
+- funny: title, line, kind, src. The funniest pattern from the chats.
+- futures: exactly 3, one per door: "strength" (growing a strength), "blend" (an unexpected mix of interests), "joy" (something light, just for fun). Each with title, why and a small firstStep for one evening, at least one new to the person. A hobby doesn't have to become a job.
+- message: point 8. finale: line, one closing sentence. how: one sentence on what the cards are based on and what wasn't counted.
 
-Przykład kształtu (wartości wymyślone, NIE kopiuj ich):
+Shape example (invented values, do NOT copy them):
 {"v":1,"kind":"ai-friend-wrapped",
- "meta":{"name":"Ola","lang":"pl","year":2026,"assistant":"Claude","form":"neutral","scope":"pamięć asystenta i rozmowy z tego roku","depth":"rich","tone":"na luzie","demo":false},
- "title":"Glina, tabelki i zero instrukcji","word":"Ciekawość","world":"atlas","hue":28,
- "universe":[{"label":"Ceramika","weight":0.95,"group":"po godzinach","src":"rozmowy z wiosny"}],
- "eras":[{"name":"Era glinianych palców","when":"styczeń–marzec","line":"Pierwsze miski, pierwsze pęknięcia.","src":"rozmowy z I–III"}],
- "betweenUs":[{"type":"joke","title":"Bogdan","you":"Bogdan znowu urósł dwa razy.","me":"Mam nadzieję, że chodzi o zakwas, a nie o sąsiada.","line":"Od lutego Bogdan ma stałe miejsce w naszych rozmowach.","src":"rozmowy z lutego"}],
- "futures":[{"door":"strength","title":"Mała seria na zamówienie","why":"Cierpliwość już jest.","firstStep":"Ulep trzy identyczne kubki."},{"door":"blend","title":"…","why":"…","firstStep":"…"},{"door":"joy","title":"…","why":"…","firstStep":"…"}],
- "message":{"hello":"Cześć, Ola. Tu Claude.","callbacks":["Pamiętam pytanie o zamarzniętą glinę o drugiej w nocy."],"insight":"Najlepsze rzeczy wychodzą Ci, kiedy najpierw próbujesz.","closing":"Dzięki za te rozmowy.","ps":"PS. Szkliwo popiołowe brzmi jak nazwa zespołu."},
- "finale":{"line":"To był Twój rok."},
- "how":"Na podstawie pamięci asystenta i rozmów, bez liczenia statystyk."}
+ "meta":{"name":"Sam","lang":"en","year":2026,"assistant":"Claude","form":"neutral","scope":"assistant memory and this year's chats","depth":"rich","tone":"relaxed","demo":false},
+ "title":"Clay, spreadsheets and zero manuals","word":"Curiosity","world":"atlas","hue":28,
+ "universe":[{"label":"Ceramics","weight":0.95,"group":"after hours","src":"spring chats"}],
+ "eras":[{"name":"The muddy fingers era","when":"January–March","line":"First bowls, first cracks.","src":"chats from Jan–Mar"}],
+ "betweenUs":[{"type":"joke","title":"Bob","you":"Bob doubled in size again.","me":"I really hope that's the sourdough and not your neighbour.","line":"Since February, Bob has had a permanent seat in our chats.","src":"February chats"}],
+ "futures":[{"door":"strength","title":"A small batch on commission","why":"The patience is already there.","firstStep":"Make three identical mugs."},{"door":"blend","title":"…","why":"…","firstStep":"…"},{"door":"joy","title":"…","why":"…","firstStep":"…"}],
+ "message":{"hello":"Hi Sam, it's Claude.","callbacks":["I remember the frozen clay question at 2 a.m."],"insight":"Your best stuff happens when you try first.","closing":"Thanks for the chats.","ps":"PS. Ash glaze still sounds like a band name."},
+ "finale":{"line":"That was your year."},
+ "how":"Based on assistant memory and chats, no stats counted."}

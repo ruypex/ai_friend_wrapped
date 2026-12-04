@@ -340,12 +340,14 @@ JSON: poprawny (proste cudzysłowy, bez komentarzy), bez znaków < i > oraz bez 
 Make my 2026 year in review from our conversations: animated cards like Spotify Wrapped. You gather the real material about my year, and a ready-made player turns it into cards. Don't write your own app code. The full guide (all fields, tone examples, how to count stats) is here: https://ruypex.github.io/ai_friend_wrapped/guide-en.txt. If you can open the link, read it first. If not, what's below is enough.
 
 ## Rules
+Language. Use the person's explicit output-language preference first, then the language of their own conversational messages. Ignore the language of copied prompts, templates, quotes and code. If there is no signal, default to English. Write every reader-facing string in that language, including your reply, questions, card titles, reveals, source notes and closing message. Keep proper names and technical terms recognizable. Match the person's register and sense of humor using their actual messages. Never infer nationality from a name or location.
+Player locale. Set meta.lang to the code of the language the cards are written in, for example "pl", "en", "es" or "de". The player shows Polish or English buttons (English for every other language) and reads the cards aloud in meta.lang when the device has that voice. Keep the JSON keys, enum tokens, types and limits exactly as specified. Translate free text only.
 1. Scope: check what you know about me (memory, past chats, files here) and sum it up in one sentence in meta.scope. If you know almost nothing, first ask me up to 6 short questions in one message, wait for my answers and set meta.depth to "thin". Otherwise, go ahead without asking.
 2. Zero hallucination: no made-up numbers, rankings, quotes or achievements. Numbers only in stats, and only if computed with code from an attached export; otherwise skip stats. A plan is not a win. Every item has src (how you know it), and interpretations, metaphors and possibilities have kind. No real material: skip the field and that card simply won't appear.
 3. Look for patterns: projects, learning, side quests, small wins, the way I work, my humor, plot twists, unexpected links between topics. Also things I might have missed.
 4. Between us (betweenUs): 1–3 real, light moments from our chats: something that failed (fail), something that surprised us (surprise), our running joke (joke). you and me are short paraphrases, not quotes.
-5. Tone: like a friend over a beer or by the fireplace. Relaxed, concrete, funny, short sentences, affectionate irony. No clichés: journey, passion, potential, extraordinary, inspiring, magic, "architect of", praise and coaching. Write the way people talk, because a narrator reads the cards too. message is warmer, but no flattery, no human feelings and no "I'll always be here for you".
-6. Limits: skip health, sexuality, religion, politics, money, legal matters and other people's private lives (including names) unless I explicitly ask. Nothing that would be awkward if someone glanced at the card over my shoulder. Use meta.lang "en".
+5. Voice. Give each card one moment the person could recognize. Let the title set it up and the next line reveal a detail. Vary the pace across the deck. Tone: like a friend over a beer or by the fireplace. Relaxed, concrete, funny, short sentences, affectionate irony. No clichés: journey, passion, potential, extraordinary, inspiring, magic, "architect of", praise and coaching. Write the way people talk, because a narrator reads the cards too. message is warmer, but no flattery, no human feelings and no "I'll always be here for you".
+6. Limits: skip health, sexuality, religion, politics, money, legal matters and other people's private lives (including names) unless I explicitly ask. Nothing that would be awkward if someone glanced at the card over my shoulder.
 
 ## Output
 (a) "How I see you": 4–6 short bullet points and one sentence about the data scope.
@@ -386,7 +388,7 @@ setTimeout(function(){if(window.__afwPlayer)return;var w=document.getElementById
 </html>
 
 JSON: valid (straight quotes, no comments), no < or > characters and no HTML or Markdown in values. Titles up to 40 characters, sentences up to 140. Below are keys and limits, not values to copy:
-{"v":1,"kind":"ai-friend-wrapped","meta":{"name","lang":"en","year":2026,"assistant","form":"neutral","scope","depth":"rich|medium|thin"},
+{"v":1,"kind":"ai-friend-wrapped","meta":{"name","lang":"language code, e.g. en|pl|es","year":2026,"assistant","form":"neutral|f|m","scope","depth":"rich|medium|thin"},
 "title","word":"one word","world":"atlas|cosmos|lab|garden|archive|cinema","hue":"0–359",
 "stats":{"source","conversations","activeDays","longestStreak","busiestMonth":"1–12","busiestHour":"0–23","months":"12 numbers","hours":"24 numbers"},
 "universe":"4–14 × {label, weight 0–1, group, src}","eras":"2–5 × {name, when, line, src}","rabbitHole":{"topic","line","detail","src"},
@@ -542,8 +544,9 @@ function normalize(o){if(!o||typeof o!=='object'||Array.isArray(o))throw new Dat
  if(o.kind!=null&&o.kind!=='ai-friend-wrapped')throw new DataError('kind');
  if(o.v!=null&&+o.v!==1)throw new DataError('ver');
  if(!o.meta||typeof o.meta!=='object'||!str(o.title))throw new DataError('fields');
- const M=o.meta,lang=String(M.lang||'pl').toLowerCase().startsWith('en')?'en':'pl',name=str(M.name,40),year=num(M.year)||2026;
- const D={meta:{name,lang,year:Math.round(year),assistant:str(M.assistant,24)||(lang==='en'?'Your assistant':'Twój asystent'),form:str(M.form,10)||'neutral',scope:str(M.scope,220),depth:str(M.depth,10),tone:str(M.tone,80),demo:!!M.demo},
+ const M=o.meta,rl=String(M.lang||'pl').trim().toLowerCase().replace(/_/g,'-'),okL=/^[a-z]{2,3}(-[a-z0-9]{2,8})*$/.test(rl),lang=rl.startsWith('pl')||!okL?'pl':'en',say=okL?rl.split('-')[0]:lang,name=str(M.name,40),year=num(M.year)||2026;
+ /* meta.lang: interfejs po polsku albo angielsku (inne języki dostają angielski), meta.say: język kart i lektora */
+ const D={meta:{name,lang,say,year:Math.round(year),assistant:str(M.assistant,24)||(lang==='en'?'Your assistant':'Twój asystent'),form:str(M.form,10)||'neutral',scope:str(M.scope,220),depth:str(M.depth,10),tone:str(M.tone,80),demo:!!M.demo},
   title:str(o.title,80),word:str(o.word,32),how:str(o.how,320)};
  D.world=WORLDS.includes(o.world)?o.world:WORLDS[hash(name+D.title)%WORLDS.length];
  const hu=num(o.hue);D.hue=hu!=null?((Math.round(hu)%360)+360)%360:hash(name||D.title)%360;
@@ -659,14 +662,15 @@ const CUE={land:0,quiet:false};
 const NAR={on:false,busy:false,api:null,ok:null,tok:0,q:[]};
 async function narInit(){if(NAR.ok!==null)return NAR.ok;let t=null;try{t=inClaude()?await ensureTTS():null}catch(e){}
  if(t){NAR.api=t;NAR.ok=true;return true}if(!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined'){NAR.ok=false;return false}
- const lang=D&&D.meta.lang==='en'?'en':'pl',has=()=>{try{return speechSynthesis.getVoices().some(v=>v.lang.toLowerCase().startsWith(lang))}catch(e){return false}};
+ const lang=D?D.meta.say:'pl',has=()=>{try{return speechSynthesis.getVoices().some(v=>v.lang.toLowerCase().startsWith(lang))}catch(e){return false}};
  if(!has())await new Promise(r=>{const to=setTimeout(r,1800);try{speechSynthesis.addEventListener('voiceschanged',()=>{if(has()){clearTimeout(to);r()}})}catch(e){clearTimeout(to);r()}});NAR.ok=has();return NAR.ok}
+const ttsLoc=l=>l==='pl'?'pl-PL':l==='en'?'en-US':l;
 function narVoice(lang){try{const vs=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(lang));return vs.find(v=>/google|natural|neural|premium|enhanced/i.test(v.name))||vs[0]||null}catch(e){return null}}
 function narStop(){NAR.tok++;NAR.q=[];if(NAR.busy){NAR.busy=false;duck(false)}try{if(NAR.api)NAR.api.stop().catch(()=>{});else if('speechSynthesis'in window)speechSynthesis.cancel()}catch(e){}}
-function narSay(text,queue){text=String(text||'').replace(/\s+/g,' ').trim();if(!NAR.on||!text)return;if(queue&&NAR.busy){NAR.q.push(text);return}narStop();const tok=NAR.tok,lang=D.meta.lang==='en'?'en':'pl';NAR.busy=true;duck(true);
+function narSay(text,queue){text=String(text||'').replace(/\s+/g,' ').trim();if(!NAR.on||!text)return;if(queue&&NAR.busy){NAR.q.push(text);return}narStop();const tok=NAR.tok,lang=D.meta.say;NAR.busy=true;duck(true);
  const done=()=>{if(tok!==NAR.tok)return;NAR.busy=false;const nx=NAR.q.shift();if(nx){narSay(nx)}else duck(false)};
  try{if(NAR.api){NAR.api.speak([{text,language:lang}]).catch(()=>{}).finally(done)}
-  else{const u=new SpeechSynthesisUtterance(text);u.lang=lang==='pl'?'pl-PL':'en-US';const v=narVoice(lang);if(v)u.voice=v;u.rate=1.05;u.onend=done;u.onerror=done;speechSynthesis.speak(u)}}catch(e){done()}
+  else{const u=new SpeechSynthesisUtterance(text);u.lang=ttsLoc(lang);const v=narVoice(lang);if(v)u.voice=v;u.rate=1.05;u.onend=done;u.onerror=done;speechSynthesis.speak(u)}}catch(e){done()}
  setTimeout(()=>{if(tok===NAR.tok&&NAR.busy)done()},Math.max(9000,text.length*95))}
 function narBtn(){const b=$('#narbtn');if(!b)return;b.hidden=!NAR.ok;b.setAttribute('aria-pressed',String(NAR.on));b.setAttribute('aria-label',NAR.on?T.narOn:T.narOff);b.title=NAR.on?T.narOn:T.narOff}
 /* co czyta lektor: nagłówki i treść karty, bez podpowiedzi */
@@ -941,7 +945,7 @@ function barsSVG(m,best){const W=320,H=110,mx=Math.max(1,...m),bw=W/12,svg=s('sv
 function clockSVG(hrs){const R=70,mx=Math.max(1,...hrs),svg=s('svg',{viewBox:'-100 -100 200 200',role:'img','aria-label':T.hoursCap});svg.append(s('circle',{r:R*.45,fill:'none',stroke:'rgba(243,241,234,.15)'}));
  hrs.forEach((v,i)=>{const a=i/24*TAU-Math.PI/2,r0=R*.5,r1=r0+(v/mx)*R*.9;svg.append(s('line',{x1:Math.cos(a)*r0,y1:Math.sin(a)*r0,x2:Math.cos(a)*r1,y2:Math.sin(a)*r1,stroke:v===mx?PAL.a1:PAL.a2,'stroke-width':5,'stroke-linecap':'round',opacity:v===mx?1:.55}))});
  [0,6,12,18].forEach(hh=>{const a=hh/24*TAU-Math.PI/2;svg.append(s('text',{x:Math.cos(a)*95,y:Math.sin(a)*95+3,'text-anchor':'middle','font-size':9,'font-family':'JetBrains Mono,monospace',fill:'#B4B3AB',text:String(hh)}))});return svg}
-function countUp(node,n){node.textContent=n.toLocaleString(D.meta.lang==='en'?'en-US':'pl-PL');if(RM||CUE.quiet||n<10)return;const t0=performance.now(),d=1400;const st=now=>{const k=clamp01((now-t0)/d);node.textContent=Math.round(n*eo(k)).toLocaleString(D.meta.lang==='en'?'en-US':'pl-PL');if(k<1&&node.isConnected)requestAnimationFrame(st)};requestAnimationFrame(st)}
+function countUp(node,n){node.textContent=n.toLocaleString(ttsLoc(D.meta.say));if(RM||CUE.quiet||n<10)return;const t0=performance.now(),d=1400;const st=now=>{const k=clamp01((now-t0)/d);node.textContent=Math.round(n*eo(k)).toLocaleString(ttsLoc(D.meta.say));if(k<1&&node.isConnected)requestAnimationFrame(st)};requestAnimationFrame(st)}
 SC.push({id:'stats',show:()=>!!D.stats,mount(el){const S=D.stats;el.append(ey(T.ey.stats));
  const heroK=S.conversations!=null?'c':S.activeDays!=null?'d':null;
  if(heroK){const v=Math.round(heroK==='c'?S.conversations:S.activeDays),b=h('div',{class:'hero','data-r':''});el.append(b,h('p',{class:'lead','data-r':''},heroK==='c'?T.conv(v):T.days(v)));countUp(b,v)}
@@ -1211,12 +1215,12 @@ SC.push({id:'message',inter:true,show:()=>!!D.message,mount(el){el.classList.add
    recorder.start(250);recState='rec';chip=true;bR.disabled=true;letter.hidden=true;play()}
   catch(e){recState='idle';bR.hidden=true;toast(T.recNo)}});
  /* posłuchaj: tts Claude, inaczej speechSynthesis; tylko z kliknięcia */
- const lang=D.meta.lang==='en'?'en':'pl',voice=()=>{try{return speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang))||null}catch(e){return null}};
+ const lang=D.meta.say,voice=()=>{try{return speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang))||null}catch(e){return null}};
  let speaking=false,useT=null;const setH=v=>{speaking=v;bH.textContent=v?T.stop:T.listen};
  bH.addEventListener('click',async()=>{const all=lines.map(l=>l.t);
   if(speaking){setH(false);try{if(useT)await useT.stop();else speechSynthesis.cancel()}catch(e){}return}
   try{setH(true);if(useT){useT.speak(all.map(text=>({text,language:lang}))).catch(()=>{}).finally(()=>setH(false))}
-   else{const vv=voice();speechSynthesis.cancel();all.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x);u.lang=lang==='pl'?'pl-PL':'en-US';if(vv)u.voice=vv;if(i===all.length-1)u.onend=()=>setH(false);speechSynthesis.speak(u)})}}catch(e){setH(false)}});
+   else{const vv=voice();speechSynthesis.cancel();all.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x);u.lang=ttsLoc(lang);if(vv)u.voice=vv;if(i===all.length-1)u.onend=()=>setH(false);speechSynthesis.speak(u)})}}catch(e){setH(false)}});
  (async()=>{const t=inClaude()?await ensureTTS():null;if(dead)return;if(t){useT=t;bH.hidden=false;try{t.onState(e=>{if(e&&e.state==='idle')setH(false)})}catch(e){}return}
   if('speechSynthesis'in window){if(voice())bH.hidden=false;else speechSynthesis.onvoiceschanged=()=>{if(!dead&&voice())bH.hidden=false}}})();
  let okRec=false;try{okRec=typeof MediaRecorder!=='undefined'&&!!cv.captureStream&&!!MIME()}catch(e){}if(okRec)canSave().then(ok=>{if(ok&&!dead)bR.hidden=false});
@@ -1288,7 +1292,7 @@ function openSheet(){if(!CUR)return;const w=cardWhy(CUR.card);if(!w.length)retur
  $('#shs').textContent=[D.meta.scope?T.scope+': '+D.meta.scope:'',D.how].filter(Boolean).join(' · ');$('#sheet').hidden=false;$('#shx').focus()}
 function closeSheet(){if(!SHEET)return;SHEET=false;$('#sheet').hidden=true;try{$('#why').focus({preventScroll:true})}catch(e){}}
 function buildDeck(){DECK=SC.filter(c=>{try{return c.show()}catch(e){return false}})}
-function startDeck(data,opts){D=data;T=I18N[D.meta.lang]||I18N.pl;document.documentElement.lang=D.meta.lang;SIGD='';STATE={};palette();buildDeck();
+function startDeck(data,opts){D=data;T=I18N[D.meta.lang]||I18N.pl;document.documentElement.lang=D.meta.say;SIGD='';STATE={};palette();buildDeck();
  /* warianty utworów: przy każdym kolejnym seansie w tej karcie przeglądarki druga połowa */try{VAR=(+sessionStorage.getItem('afwv')||0)+1;sessionStorage.setItem('afwv',String(VAR))}catch(e){VAR=Math.random()<.5?0:1}
  document.title='AI Friend Wrapped '+D.meta.year+(D.meta.name?' · '+D.meta.name:'');$('#start').hidden=true;$('#deck').hidden=false;$('#demochip').hidden=!D.meta.demo;$('#brandchip').textContent='AI Friend Wrapped '+D.meta.year;
  $('#prev').setAttribute('aria-label',T.prev);$('#next').setAttribute('aria-label',T.next);$('#why').textContent=T.why;$('#exitbtn').setAttribute('aria-label',T.exit);$('#exitbtn').title=T.exit;$('#exitbtn').hidden=INJ;

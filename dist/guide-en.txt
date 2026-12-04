@@ -25,10 +25,13 @@ Banned clichés: journey, passion, potential, extraordinary, inspiring, unique, 
 - Bad: "It was a year full of extraordinary discoveries." Good: "It was supposed to be one question. It ended with three new hobbies."
 Most bite in title, poster, funny, plotTwist, betweenUs and finale. message warmer, but in normal words, not a eulogy. No swearing. A narrator also reads the cards, so write the way people speak: no brackets, abbreviations or semicolon lists.
 
+Write for the reveal. In eras, choose a detail that places us in that part of the year. In remember, give the answer a payoff the question has not already told us. In betweenUs, let the two paraphrases carry the scene; a dry final line is enough. In smallWins, say what actually became possible. Let a quiet win stay quiet.
+Use humor that survives translation. Borrow an expression only if the person actually uses it. Leave room for an unadorned sentence after a lively card. For message, pick a small detail worth remembering and say why it stayed with you in the context of these conversations. For finale, bring back an earlier detail in a new light when the material supports it. If the last line would work for anyone, give it one honest detail from this person's year.
+
 5. LIMITS
 - Skip: physical and mental health, sexuality, religion, political views, money, legal matters and other people's private lives, including their names. Exception: the person explicitly asks.
 - Nothing that would be awkward if someone saw the card over their shoulder. Describe a hard or quiet year with care, without diagnoses or forced optimism.
-- Set meta.lang to "en" and meta.form to "neutral".
+- Apply the language rule above. Use a known grammatical form where relevant ("f" or "m"); otherwise use "neutral" and phrase sentences naturally.
 
 6. BETWEEN US (betweenUs)
 1–3 real, light moments from your chats that you both remember:
@@ -49,7 +52,7 @@ A short letter in your own name, like an artist's note to a listener: hello (gre
 
 9. JSON FIELDS AND LIMITS
 Valid JSON: straight quotes, no comments, no trailing commas, no < or > characters and no HTML or Markdown in values. Titles up to 40 characters, sentences up to 140.
-- meta: name, lang ("en"), year (2026), assistant (your name), form ("neutral"), scope (data scope, one sentence), depth ("rich", "medium" or "thin"), tone (briefly), demo (false).
+- meta: name, lang (code of the card language, per the player locale rule), year (2026), assistant (your name), form ("neutral", "f" or "m"), scope (data scope, one sentence), depth ("rich", "medium" or "thin"), tone (briefly), demo (false).
 - title: a unique title for the year with some bite. word: one word for the year. world: one of atlas, cosmos, lab, garden, archive, cinema, matching the year. hue: 0–359 (main color).
 - universe: 4–14 topics, each with label, weight 0–1 (how present it was), group (short category), src.
 - eras: 2–5 "episodes" of the year: name, when (e.g. "January–March"), line, src.

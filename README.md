@@ -11,6 +11,8 @@ Twój rok w rozmowach z AI jako animowane karty w stylu Spotify Wrapped. Ułożo
 
 Na koniec asystent daje **link pełnoekranowy**: kod w czacie pakuje dane do części linku po `#` (przeglądarka nie wysyła jej na serwer), a strona otwiera z nich Wrapped na cały ekran. To najlepsza droga na telefonie, gdzie ChatGPT i Gemini nie mają wygodnego podglądu HTML. W Claude działa też artefakt prosto w czacie.
 
+Instrukcja, którą otwiera krótki prompt, jest jedna i po angielsku, ale asystent pisze karty w języku, w którym osoba z nim rozmawia. Przyciski odtwarzacza są po polsku albo po angielsku (inne języki dostają angielskie), a lektor czyta w języku kart.
+
 Asystent zbiera materiał o Twoim roku i od razu pokazuje Wrapped w czacie (artefakt w Claude, Canvas w ChatGPT i Gemini). Karty lecą same i każda ma własną muzykę. Teksty wchodzą na bity, karta zmienia się na „raz”, a tło powoli obraca się w tempie utworu. Można też włączyć lektora, który czyta karty. Pod spodem jest mała strona z Twoimi danymi i jednym skryptem, który ładuje odtwarzacz z [jsDelivr](https://www.jsdelivr.com/) (paczka npm [`ai-friend-wrapped`](https://www.npmjs.com/package/ai-friend-wrapped)). Jeśli czat zablokuje skrypt, strona po kilku sekundach pokaże link do odtwarzacza i dane do wklejenia.
 
 ### Dlaczego zwykły czat, a nie GPT, Gem czy artefakt

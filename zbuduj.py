@@ -67,12 +67,14 @@ def instr(head, full, link_re, guide_txt):
     body = re.sub(link_re, "", full, count=1, flags=re.S)
     assert body != full, "nie znalazłem zdania z linkiem do przewodnika"
     return head + "\n\n" + body + "\n\n" + guide_txt
-open(P("docs/instrukcja.txt"), "w", encoding="utf-8").write(instr(
-    "INSTRUKCJA DLA ASYSTENTA. Osoba, która podała Ci ten link, prosi o wykonanie poniższych kroków w waszej rozmowie. Najpierw część główna (zasady, wynik, szablon strony), potem przewodnik ze szczegółami pól.",
-    prompt, r" Pełny przewodnik.*?co poniżej\.", guide))
-open(P("docs/instructions-en.txt"), "w", encoding="utf-8").write(instr(
+# jedna instrukcja (od 2.0.1): angielska, z regułą języka, więc karty wychodzą w języku rozmówcy.
+# instrukcja.txt to ta sama treść, żeby polski krótki prompt i wcześniej udostępnione linki dalej działały.
+INSTR = instr(
     "INSTRUCTIONS FOR THE ASSISTANT. The person who gave you this link asks you to follow the steps below in your conversation. First the main part (rules, output, page template), then the guide with field details.",
-    prompt_en, r" The full guide.*?what's below is enough\.", guide_en))
+    prompt_en, r" The full guide.*?what's below is enough\.", guide_en)
+assert "Language. Use the person's explicit output-language preference" in INSTR and 'Use meta.lang "en"' not in INSTR
+for name in ("docs/instructions-en.txt", "docs/instrukcja.txt"):
+    open(P(name), "w", encoding="utf-8").write(INSTR)
 
 # 2. strona: renderer + demo + prompt
 src = open(P("src", "renderer.src.html"), encoding="utf-8").read()
