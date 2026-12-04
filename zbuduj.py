@@ -75,13 +75,6 @@ INSTR = instr(
 assert "Language. Use the person's explicit output-language preference" in INSTR and 'Use meta.lang "en"' not in INSTR
 for name in ("docs/instructions-en.txt", "docs/instrukcja.txt"):
     open(P(name), "w", encoding="utf-8").write(INSTR)
-# ta sama instrukcja jako zwykła strona HTML: część czatów (Gemini) nie pobiera plików .txt, a strony tak
-import html as _html
-os.makedirs(P("docs", "instrukcja"), exist_ok=True)
-open(P("docs", "instrukcja", "index.html"), "w", encoding="utf-8").write(
-    '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
-    '<title>AI Friend Wrapped 2026: instructions for the assistant</title>\n</head>\n<body>\n<h1>AI Friend Wrapped 2026: instructions for the assistant</h1>\n'
-    '<pre style="white-space:pre-wrap">\n' + _html.escape(INSTR, quote=False) + '</pre>\n</body>\n</html>\n')
 
 # 2. strona: renderer + demo + prompt
 src = open(P("src", "renderer.src.html"), encoding="utf-8").read()
