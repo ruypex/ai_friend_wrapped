@@ -19,7 +19,7 @@ cfg = json.load(open(P("ustawienia.json"), encoding="utf-8"))
 NPM, VER, GH, REPO = cfg["npm"], cfg["version"], cfg["github"], cfg["repo"]
 PAGES = f"https://{GH.lower()}.github.io/{REPO}/"
 REPO_URL = f"https://github.com/{GH}/{REPO}"
-MIRROR = f"https://cdn.jsdelivr.net/gh/{GH}/{REPO}@main/docs/"  # zapasowy adres instrukcji, gdy Pages nie odpowiada
+MIRROR = f"https://raw.githubusercontent.com/{GH}/{REPO}/main/docs/"  # zapasowy adres instrukcji, gdy Pages nie odpowiada (jsDelivr gh trzyma gałąź do 12 h)
 if GH == "TWOJ-LOGIN":
     print("UWAGA: w ustawienia.json wpisz swój login GitHub (pole github), inaczej adresy będą zaślepką.")
 
