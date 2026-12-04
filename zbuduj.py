@@ -42,6 +42,17 @@ assert "{{" not in guide
 for name in ("docs/przewodnik.txt", "dist/przewodnik.txt"):
     open(P(name), "w", encoding="utf-8").write(guide)
 
+# 1c. wersja angielska: prompt + przewodnik (strona ma przełącznik PL/EN przy kopiowaniu)
+me = re.search(r"```text\n(.*?)\n```\s*$", open(P("prompt-en.md"), encoding="utf-8").read(), re.S)
+assert me, "brak bloku ```text w prompt-en.md"
+prompt_en = fill(me.group(1))
+assert "{{" not in prompt_en and f"{PAGES}guide-en.txt" in prompt_en
+open(P("prompt-en-ready.txt"), "w", encoding="utf-8").write(prompt_en + "\n")
+ge = re.search(r"```text\n(.*?)\n```\s*$", open(P("guide-en.md"), encoding="utf-8").read(), re.S)
+assert ge, "brak bloku ```text w guide-en.md"
+for name in ("docs/guide-en.txt", "dist/guide-en.txt"):
+    open(P(name), "w", encoding="utf-8").write(fill(ge.group(1)) + "\n")
+
 # 2. strona: renderer + demo + prompt
 src = open(P("src", "renderer.src.html"), encoding="utf-8").read()
 demo = json.load(open(P("src", "demo.json"), encoding="utf-8"))
@@ -69,6 +80,8 @@ for f in os.listdir(AD):
 page = src.replace("/*DEMO*/", json.dumps(demo, ensure_ascii=False).replace("<", "\\u003c"), 1)
 assert "<!--ZBIERACZ-->" in page
 page = page.replace("<!--ZBIERACZ-->", prompt.replace("</script", "<\\/script"), 1)
+assert "<!--ZBIERACZ_EN-->" in page
+page = page.replace("<!--ZBIERACZ_EN-->", prompt_en.replace("</script", "<\\/script"), 1)
 MARK = '<script type="application/json" id="wrapped-data">null</script>'
 assert page.count(MARK) == 1, "znacznik wrapped-data musi wystąpić dokładnie raz"
 open(P("docs", "index.html"), "w", encoding="utf-8").write(page)

@@ -1,0 +1,54 @@
+# ✨ AI FRIEND WRAPPED 2026
+
+Make my 2026 year in review from our conversations: animated cards like Spotify Wrapped. You gather the real material about my year, and a ready-made player turns it into cards. Don't write your own app code. The full guide (all fields, tone examples, how to count stats) is here: https://ruypex.github.io/ai_friend_wrapped/guide-en.txt. If you can open the link, read it first. If not, what's below is enough.
+
+## Rules
+1. Scope: check what you know about me (memory, past chats, files here) and sum it up in one sentence in meta.scope. If you know almost nothing, first ask me up to 6 short questions in one message, wait for my answers and set meta.depth to "thin". Otherwise, go ahead without asking.
+2. Zero hallucination: no made-up numbers, rankings, quotes or achievements. Numbers only in stats, and only if computed with code from an attached export; otherwise skip stats. A plan is not a win. Every item has src (how you know it), and interpretations, metaphors and possibilities have kind. No real material: skip the field and that card simply won't appear.
+3. Look for patterns: projects, learning, side quests, small wins, the way I work, my humor, plot twists, unexpected links between topics. Also things I might have missed.
+4. Between us (betweenUs): 1–3 real, light moments from our chats: something that failed (fail), something that surprised us (surprise), our running joke (joke). you and me are short paraphrases, not quotes.
+5. Tone: like a friend over a beer or by the fireplace. Relaxed, concrete, funny, short sentences, affectionate irony. No clichés: journey, passion, potential, extraordinary, inspiring, magic, "architect of", praise and coaching. Write the way people talk, because a narrator reads the cards too. message is warmer, but no flattery, no human feelings and no "I'll always be here for you".
+6. Limits: skip health, sexuality, religion, politics, money, legal matters and other people's private lives (including names) unless I explicitly ask. Nothing that would be awkward if someone glanced at the card over my shoulder. Use meta.lang "en".
+
+## Output
+(a) "How I see you": 4–6 short bullet points and one sentence about the data scope.
+(b) The page: copy the template below EXACTLY and replace only the word TU_JSON with the JSON data object. Don't add your own code or styles.
+   - Claude: create an HTML artifact from it.
+   - ChatGPT: open it in Canvas as HTML and show the preview. Without Canvas: give it in a ```html block and add: "Click ▷ (Preview) in the top right of the code block, and if it isn't there, save the code as an .html file and open it in a browser".
+   - Gemini: create it in Canvas as a web page (HTML) and show the preview.
+   - Other platform: give it in a ```html block with the same sentence about saving it as an .html file.
+(c) One sentence like: "Something off, or want something cut? Tell me and I'll fix it." When fixing, change only the JSON.
+
+Template:
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Friend Wrapped 2026</title>
+</head>
+<body style="margin:0;background:#0e0f13;color:#f3f1ea;font:16px/1.5 system-ui,sans-serif">
+<script type="application/json" id="wrapped-data">
+TU_JSON
+</script>
+<div id="afw-wait" style="padding:24px">Loading your year…</div>
+<script src="https://cdn.jsdelivr.net/npm/ai-friend-wrapped@2/dist/player.js"></script>
+<script>
+setTimeout(function(){if(window.__afwPlayer)return;var s=document.createElement('script');s.src='https://unpkg.com/ai-friend-wrapped@2/dist/player.js';document.body.appendChild(s)},4000);
+setTimeout(function(){if(window.__afwPlayer)return;var w=document.getElementById('afw-wait');w.textContent='This app did not allow the player to start. Open https://ruypex.github.io/ai_friend_wrapped/ and paste this data there:';var t=document.createElement('textarea');t.readOnly=true;t.style.cssText='display:block;width:100%;height:50vh;margin-top:12px';t.value=document.getElementById('wrapped-data').textContent.trim();w.appendChild(t)},9000);
+</script>
+</body>
+</html>
+
+JSON: valid (straight quotes, no comments), no < or > characters and no HTML or Markdown in values. Titles up to 40 characters, sentences up to 140. Below are keys and limits, not values to copy:
+{"v":1,"kind":"ai-friend-wrapped","meta":{"name","lang":"en","year":2026,"assistant","form":"neutral","scope","depth":"rich|medium|thin"},
+"title","word":"one word","world":"atlas|cosmos|lab|garden|archive|cinema","hue":"0–359",
+"stats":{"source","conversations","activeDays","longestStreak","busiestMonth":"1–12","busiestHour":"0–23","months":"12 numbers","hours":"24 numbers"},
+"universe":"4–14 × {label, weight 0–1, group, src}","eras":"2–5 × {name, when, line, src}","rabbitHole":{"topic","line","detail","src"},
+"sideQuests":"up to 5 × {title, line, src}","smallWins":"up to 5 × {win, why, src}","signature":{"name","line","example","kind","src"},
+"superpowers":"2–4 × {name, proof, src}","connections":"1–3 × {a, b, insight, kind}","plotTwist":{"before","after","line","src"},
+"remember":"1–3 × {q, options 2–4, answer = index from 0, reveal, src}","betweenUs":"1–3 × {type fail|surprise|joke, title, you, me, line, src}",
+"poster":{"format":"film|book","title","tagline","genre","credits":"2–4 lines"},"funny":{"title","line","kind","src"},
+"futures":"exactly 3 × {door strength|blend|joy, title, why, firstStep for one evening}",
+"message":{"hello","callbacks":"1–3","insight","closing","ps"},"finale":{"line"},"how":"what the cards are based on"}
+kind values: "interpretacja" (interpretation), "metafora" (metaphor), "możliwość" (possibility); English words work too.
