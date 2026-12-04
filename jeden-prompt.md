@@ -21,7 +21,7 @@ Zrób moje podsumowanie roku 2026 w rozmowach z Tobą: animowane karty jak Spoti
 
 ## Wynik
 (a) „Tak Cię widzę”: 4–6 krótkich punktów i jedno zdanie o zakresie danych.
-(b) LINK PEŁNOEKRANOWY, najpewniejsza droga. Jeśli możesz uruchomić kod (Python w ChatGPT, wykonywanie kodu w Gemini, narzędzie analizy w Claude), uruchom ten kod, wstawiając obiekt JSON w miejsce TU_JSON:
+(b) LINK PEŁNOEKRANOWY, główny wynik w ChatGPT, Gemini i innych czatach, które umieją uruchomić kod (Python w ChatGPT, wykonywanie kodu w Gemini). W Claude pomiń (b) i przejdź do (c), chyba że osoba prosi o link. Uruchom ten kod, wstawiając obiekt JSON w miejsce TU_JSON:
    import json,zlib,base64
    DANE=json.loads(r'''TU_JSON''')
    r=json.dumps(DANE,ensure_ascii=False,separators=(",",":")).encode()
@@ -29,8 +29,8 @@ Zrób moje podsumowanie roku 2026 w rozmowach z Tobą: animowane karty jak Spoti
    print("{{PAGES}}#d="+base64.urlsafe_b64encode(c.compress(r)+c.flush()).decode().rstrip("="))
    Wynik podaj jako klikalny link z napisem „▶ Otwórz mój Wrapped na pełnym ekranie”. Link otwiera odtwarzacz w przeglądarce. Dane siedzą w części po #, więc nie trafiają na żaden serwer.
    Użyj wyłącznie dokładnej linii wypisanej przez kod, w całości, nawet bardzo długiej. Nigdy nie pisz, nie zgaduj, nie skracaj i nie przepisuj sam części po #d=: link zrobiony ręcznie nie działa. Jeśli nie udało się uruchomić kodu, pomiń (b) i nie wspominaj o linku.
-(c) Strona w czacie: skopiuj DOKŁADNIE szablon poniżej i zamień tylko słowo TU_JSON na obiekt JSON z danymi. Nie dodawaj własnego kodu ani stylów.
-   - Claude: utwórz z niej artefakt HTML. To wystarczy, link z punktu (b) jest wtedy dodatkiem.
+(c) Strona w czacie, tylko w Claude albo gdy (b) się nie udało. Gdy link działa, nie powtarzaj danych w stronie, bo to tylko wydłuża odpowiedź. Skopiuj DOKŁADNIE szablon poniżej i zamień tylko słowo TU_JSON na obiekt JSON z danymi. Nie dodawaj własnego kodu ani stylów.
+   - Claude: utwórz z niej artefakt HTML.
    - ChatGPT: otwórz Canvas, wstaw stronę jako kod HTML i kliknij „Podgląd” (Preview), a potem ikonę pełnego ekranu. Bez Canvas pomiń ten punkt.
    - Gemini: otwórz Canvas, utwórz w nim stronę internetową (HTML), pokaż podgląd i powiększ go na pełny ekran.
    - Inna platforma: pomiń ten punkt, jeśli nie umiesz pokazać podglądu HTML.

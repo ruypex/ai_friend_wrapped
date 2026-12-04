@@ -16,7 +16,7 @@ Player locale. Set meta.lang to the code of the language the cards are written i
 
 ## Output
 (a) "How I see you": 4–6 short bullet points and one sentence about the data scope.
-(b) FULL-SCREEN LINK, the most reliable way. If you can run code (Python in ChatGPT, code execution in Gemini, the analysis tool in Claude), run this code with the JSON object in place of TU_JSON:
+(b) FULL-SCREEN LINK, the main result in ChatGPT, Gemini and other chats that can run code (Python in ChatGPT, code execution in Gemini). In Claude, skip (b) and go to (c) unless the person asks for a link. Run this code with the JSON object in place of TU_JSON:
    import json,zlib,base64
    DATA=json.loads(r'''TU_JSON''')
    r=json.dumps(DATA,ensure_ascii=False,separators=(",",":")).encode()
@@ -24,8 +24,8 @@ Player locale. Set meta.lang to the code of the language the cards are written i
    print("https://ruypex.github.io/ai_friend_wrapped/#d="+base64.urlsafe_b64encode(c.compress(r)+c.flush()).decode().rstrip("="))
    Give the result as a clickable link labelled "▶ Open my Wrapped full screen". The link opens the player in the browser. The data lives after the #, so it never reaches any server.
    Use only the exact line the code printed, whole, however long it is. Never write, guess, shorten or retype the part after #d= yourself: a hand-made link is broken. If you could not run the code, skip (b) and say nothing about a link.
-(c) In-chat page: copy the template below EXACTLY and replace only the word TU_JSON with the JSON data object. Don't add your own code or styles.
-   - Claude: create an HTML artifact from it. That's enough; the link from (b) is a bonus.
+(c) In-chat page, only in Claude or when (b) failed. Don't repeat the data in a page when the link works: it only makes the reply slower. Copy the template below EXACTLY and replace only the word TU_JSON with the JSON data object. Don't add your own code or styles.
+   - Claude: create an HTML artifact from it.
    - ChatGPT: open Canvas, put the page in as HTML code, click "Preview", then the full-screen icon. Without Canvas, skip this step.
    - Gemini: open Canvas, create a web page (HTML) in it, show the preview and expand it to full screen.
    - Other platform: skip this step if you can't show an HTML preview.
