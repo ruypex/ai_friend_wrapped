@@ -6,7 +6,7 @@ Twój rok w rozmowach z AI jako animowane karty w stylu Spotify Wrapped. Ułożo
 
 ## Jak to działa (2 kroki)
 
-1. Skopiuj prompt ze strony powyżej (albo z [jeden-prompt-gotowy.txt](jeden-prompt-gotowy.txt)). Na stronie wybierz platformę, a prompt będzie krótszy o instrukcje dla pozostałych.
+1. Skopiuj krótki prompt ze strony powyżej (albo z [krotki-prompt-gotowy.txt](krotki-prompt-gotowy.txt), po angielsku [short-prompt-en-ready.txt](short-prompt-en-ready.txt)). To 3 zdania z linkiem: asystent sam czyta pełną instrukcję ze strony (`instrukcja.txt`). Dla czatów bez dostępu do internetu jest pełna wersja [jeden-prompt-gotowy.txt](jeden-prompt-gotowy.txt). Na stronie wybierz platformę, a prompt będzie krótszy o instrukcje dla pozostałych.
 2. Wklej go w swoim **zwykłym** czacie Claude, ChatGPT albo Gemini, z włączoną pamięcią.
 
 Asystent zbiera materiał o Twoim roku i od razu pokazuje Wrapped w czacie (artefakt w Claude, Canvas w ChatGPT i Gemini). Karty lecą same i każda ma własną muzykę. Teksty wchodzą na bity, karta zmienia się na „raz”, a tło powoli obraca się w tempie utworu. Można też włączyć lektora, który czyta karty. Pod spodem jest mała strona z Twoimi danymi i jednym skryptem, który ładuje odtwarzacz z [jsDelivr](https://www.jsdelivr.com/) (paczka npm [`ai-friend-wrapped`](https://www.npmjs.com/package/ai-friend-wrapped)). Jeśli czat zablokuje skrypt, strona po kilku sekundach pokaże link do odtwarzacza i dane do wklejenia.

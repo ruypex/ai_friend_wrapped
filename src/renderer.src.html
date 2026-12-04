@@ -276,6 +276,8 @@ body *{overflow-wrap:break-word}
 --><script type="application/json" id="wrapped-data">null</script>
 <script type="text/plain" id="harvest"><!--ZBIERACZ--></script>
 <script type="text/plain" id="harvest-en"><!--ZBIERACZ_EN--></script>
+<script type="text/plain" id="short-pl"><!--KROTKI--></script>
+<script type="text/plain" id="short-en"><!--KROTKI_EN--></script>
 <script type="application/json" id="demo-data">/*DEMO*/</script>
 <div id="app">
  <div id="frame">
@@ -288,8 +290,9 @@ body *{overflow-wrap:break-word}
    <h1 class="h1">Twój rok rozmów, opowiedziany jak&nbsp;Wrapped.</h1>
    <p class="lead">Dwa kroki. Animowane podsumowanie złożone z tego, co naprawdę wie o Tobie Twój asystent. Pojawi się prosto w Twoim czacie.</p>
    <ol>
-    <li><div><b class="h3">Skopiuj prompt</b><span class="txt">Jeden prompt: asystent zbierze Twój rok i od razu pokaże go jako animowane karty.</span>
-     <div class="seg" id="plat" role="radiogroup" aria-label="Gdzie wkleisz prompt?"><span class="note">Gdzie wkleisz?</span><button type="button" role="radio" aria-checked="false" data-p="Claude">Claude</button><button type="button" role="radio" aria-checked="false" data-p="ChatGPT">ChatGPT</button><button type="button" role="radio" aria-checked="false" data-p="Gemini">Gemini</button><button type="button" role="radio" aria-checked="true" data-p="">Inny / nie wiem</button></div>
+    <li><div><b class="h3">Skopiuj prompt</b><span class="txt">Trzy zdania. Asystent sam przeczyta instrukcję z tej strony, zbierze Twój rok i od razu pokaże go jako animowane karty.</span>
+     <div class="seg" id="pver" role="radiogroup" aria-label="Wersja promptu"><span class="note">Wersja:</span><button type="button" role="radio" aria-checked="true" data-v="short">Krótka</button><button type="button" role="radio" aria-checked="false" data-v="full">Pełna (czat bez internetu)</button></div>
+     <div class="seg" id="plat" hidden role="radiogroup" aria-label="Gdzie wkleisz prompt?"><span class="note">Gdzie wkleisz?</span><button type="button" role="radio" aria-checked="false" data-p="Claude">Claude</button><button type="button" role="radio" aria-checked="false" data-p="ChatGPT">ChatGPT</button><button type="button" role="radio" aria-checked="false" data-p="Gemini">Gemini</button><button type="button" role="radio" aria-checked="true" data-p="">Inny / nie wiem</button></div>
      <div class="seg" id="plang" role="radiogroup" aria-label="Język promptu"><span class="note">Język promptu:</span><button type="button" role="radio" aria-checked="true" data-l="pl">Polski</button><button type="button" role="radio" aria-checked="false" data-l="en">English</button></div>
      <div class="row"><button class="btn pri" id="copy" type="button">Kopiuj prompt</button></div>
      <details id="hvd"><summary>Podejrzyj treść promptu</summary><pre id="hv"></pre></details></div></li>
@@ -1202,14 +1205,16 @@ function fit(){const W=innerWidth,H=innerHeight,ph=W<=600&&H>=W*1.15;document.do
 fit();window.addEventListener('resize',()=>{fit();if(D){bgDraw();flSize();fxSize();veilSize();camLayers()}});
 
 /* ================= START ================= */
-const rdP=id=>(($(id)||{}).textContent||'').replace(/<\\\/script/gi,'<'+'/script').trim(),HVS={pl:rdP('#harvest'),en:rdP('#harvest-en')};let PLANG='pl',HV=HVS.pl;const HV_OK=HV&&!/^<!--ZBIERACZ/.test(HV);
+const rdP=id=>(($(id)||{}).textContent||'').replace(/<\\\/script/gi,'<'+'/script').trim(),HVS={pl:rdP('#harvest'),en:rdP('#harvest-en')},HVK={pl:rdP('#short-pl'),en:rdP('#short-en')};let PLANG='pl',PVER='short',HV=HVS.pl;const HV_OK=HV&&!/^<!--ZBIERACZ/.test(HV);
 /* wybór platformy: w sekcji „Wynik” zostaje tylko linia dla niej (krótszy prompt); „Inny / nie wiem” zostawia wszystkie */
 let PLAT='';const PL_RE=/^ {3}- (Claude|ChatGPT|Gemini|Inna platforma|Other platform): /;
-const promptFor=p=>p?HV.split('\n').filter(l=>{const m=PL_RE.exec(l);return!m||m[1]===p}).join('\n'):HV;
+const promptFor=p=>PVER==='short'&&HVK[PLANG]&&!/^<!--/.test(HVK[PLANG])?HVK[PLANG]:p?HV.split('\n').filter(l=>{const m=PL_RE.exec(l);return!m||m[1]===p}).join('\n'):HV;
 function setPlat(p){PLAT=p;$$('#plat button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.p===p)));$('#hv').textContent=HV_OK?promptFor(p):'(Prompt nie został jeszcze wstawiony do tej strony.)'}
 $$('#plat button').forEach(b=>b.addEventListener('click',()=>setPlat(b.dataset.p)));setPlat('');
 /* język promptu: angielska wersja ustawia meta.lang "en", więc karty też będą po angielsku */
 $$('#plang button').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.l;if(!HVS[l]||/^<!--ZBIERACZ/.test(HVS[l]))return;PLANG=l;HV=HVS[l];$$('#plang button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));setPlat(PLAT)}));
+/* wersja: krótka (asystent czyta instrukcję ze strony) albo pełna (zapas dla czatów bez internetu; wtedy wybór platformy) */
+$$('#pver button').forEach(b=>b.addEventListener('click',()=>{PVER=b.dataset.v;$$('#pver button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));$('#plat').hidden=PVER==='short';setPlat(PLAT)}));
 $('#copy').addEventListener('click',async()=>{if(!HV_OK){toast('Prompt nie został jeszcze wstawiony.');return}const HV2=promptFor(PLAT);
  try{await navigator.clipboard.writeText(HV2);toast('Skopiowano. Wklej w swoim czacie.');return}catch(e){}
  try{const ta=h('textarea',{style:'position:fixed;opacity:0;top:0;left:0'});ta.value=HV2;document.body.append(ta);ta.select();const ok=document.execCommand('copy');ta.remove();if(ok){toast('Skopiowano. Wklej w swoim czacie.');return}}catch(e){}

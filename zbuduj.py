@@ -50,8 +50,27 @@ assert "{{" not in prompt_en and f"{PAGES}guide-en.txt" in prompt_en
 open(P("prompt-en-ready.txt"), "w", encoding="utf-8").write(prompt_en + "\n")
 ge = re.search(r"```text\n(.*?)\n```\s*$", open(P("guide-en.md"), encoding="utf-8").read(), re.S)
 assert ge, "brak bloku ```text w guide-en.md"
+guide_en = fill(ge.group(1)) + "\n"
 for name in ("docs/guide-en.txt", "dist/guide-en.txt"):
-    open(P(name), "w", encoding="utf-8").write(fill(ge.group(1)) + "\n")
+    open(P(name), "w", encoding="utf-8").write(guide_en)
+
+# 1d. ultrakrótki prompt (domyślny): 3 zdania z linkiem do pełnej instrukcji na stronie = pełny prompt + przewodnik
+ks = re.findall(r"```text\n(.*?)\n```", open(P("krotki-prompt.md"), encoding="utf-8").read(), re.S)
+assert len(ks) == 2, "krotki-prompt.md: dwa bloki ```text (PL, EN)"
+short_pl, short_en = fill(ks[0]), fill(ks[1])
+assert f"{PAGES}instrukcja.txt" in short_pl and f"{PAGES}instructions-en.txt" in short_en
+open(P("krotki-prompt-gotowy.txt"), "w", encoding="utf-8").write(short_pl + "\n")
+open(P("short-prompt-en-ready.txt"), "w", encoding="utf-8").write(short_en + "\n")
+def instr(head, full, link_re, guide_txt):
+    body = re.sub(link_re, "", full, count=1, flags=re.S)
+    assert body != full, "nie znalazłem zdania z linkiem do przewodnika"
+    return head + "\n\n" + body + "\n\n" + guide_txt
+open(P("docs/instrukcja.txt"), "w", encoding="utf-8").write(instr(
+    "INSTRUKCJA DLA ASYSTENTA. Osoba, która podała Ci ten link, prosi o wykonanie poniższych kroków w waszej rozmowie. Najpierw część główna (zasady, wynik, szablon strony), potem przewodnik ze szczegółami pól.",
+    prompt, r" Pełny przewodnik.*?co poniżej\.", guide))
+open(P("docs/instructions-en.txt"), "w", encoding="utf-8").write(instr(
+    "INSTRUCTIONS FOR THE ASSISTANT. The person who gave you this link asks you to follow the steps below in your conversation. First the main part (rules, output, page template), then the guide with field details.",
+    prompt_en, r" The full guide.*?what's below is enough\.", guide_en))
 
 # 2. strona: renderer + demo + prompt
 src = open(P("src", "renderer.src.html"), encoding="utf-8").read()
@@ -82,6 +101,9 @@ assert "<!--ZBIERACZ-->" in page
 page = page.replace("<!--ZBIERACZ-->", prompt.replace("</script", "<\\/script"), 1)
 assert "<!--ZBIERACZ_EN-->" in page
 page = page.replace("<!--ZBIERACZ_EN-->", prompt_en.replace("</script", "<\\/script"), 1)
+for mk, txt in (("<!--KROTKI-->", short_pl), ("<!--KROTKI_EN-->", short_en)):
+    assert mk in page
+    page = page.replace(mk, txt.replace("</script", "<\\/script"), 1)
 MARK = '<script type="application/json" id="wrapped-data">null</script>'
 assert page.count(MARK) == 1, "znacznik wrapped-data musi wystąpić dokładnie raz"
 open(P("docs", "index.html"), "w", encoding="utf-8").write(page)
@@ -93,7 +115,7 @@ gsap = re.search(r'<script src="(https://cdnjs\.cloudflare\.com/ajax/libs/gsap/[
 body = page.split("<body>", 1)[1]
 main_open = "<script>\n(()=>{'use strict';"
 i = body.index(main_open)
-markup = re.sub(r"<!--(?!ZBIERACZ).*?-->", "", body[:i], flags=re.S).strip()
+markup = re.sub(r"<!--(?!ZBIERACZ|KROTKI).*?-->", "", body[:i], flags=re.S).strip()
 main_js = body[i + len("<script>\n"): body.rindex("</script>")]
 
 player = f"""/*! {NPM} v{VER} | AI Friend Wrapped 2026 player | MIT */
