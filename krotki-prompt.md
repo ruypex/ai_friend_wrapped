@@ -13,5 +13,5 @@ English:
 
 ```text
 ✨ AI FRIEND WRAPPED 2026
-Make my 2026 year in review from our conversations: animated cards like Spotify Wrapped. Open the instructions at {{PAGES}}instructions-en.txt (if that fails, the same file is here: {{MIRROR}}instructions-en.txt), follow them step by step and finish with a link that opens the cards full screen. Use only what you really know about me (memory, past chats), make nothing up and skip sensitive topics. If you have no internet access right now, tell me in one sentence what to turn on.
+Make my 2026 year in review from our conversations: animated cards like Spotify Wrapped. Open the instructions at {{PAGES}}instructions-en.txt (if that fails, the same file is here: {{MIRROR}}instructions-en.txt), follow them step by step and finish with a link that opens the cards full screen. Write the cards in the language I usually talk to you in. Use only what you really know about me (memory, past chats), make nothing up and skip sensitive topics. If you have no internet access right now, tell me in one sentence what to turn on.
 ```
