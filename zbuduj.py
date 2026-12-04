@@ -19,11 +19,12 @@ cfg = json.load(open(P("ustawienia.json"), encoding="utf-8"))
 NPM, VER, GH, REPO = cfg["npm"], cfg["version"], cfg["github"], cfg["repo"]
 PAGES = f"https://{GH.lower()}.github.io/{REPO}/"
 REPO_URL = f"https://github.com/{GH}/{REPO}"
+MIRROR = f"https://cdn.jsdelivr.net/gh/{GH}/{REPO}@main/docs/"  # zapasowy adres instrukcji, gdy Pages nie odpowiada
 if GH == "TWOJ-LOGIN":
     print("UWAGA: w ustawienia.json wpisz swój login GitHub (pole github), inaczej adresy będą zaślepką.")
 
 def fill(s):
-    return s.replace("{{NPM}}", NPM).replace("{{PAGES}}", PAGES)
+    return s.replace("{{NPM}}", NPM).replace("{{PAGES}}", PAGES).replace("{{MIRROR}}", MIRROR)
 
 # 1. prompt z bloku ```text w jeden-prompt.md
 md = open(os.path.join(UP, "jeden-prompt.md"), encoding="utf-8").read()
@@ -59,6 +60,7 @@ ks = re.findall(r"```text\n(.*?)\n```", open(P("krotki-prompt.md"), encoding="ut
 assert len(ks) == 2, "krotki-prompt.md: dwa bloki ```text (PL, EN)"
 short_pl, short_en = fill(ks[0]), fill(ks[1])
 assert f"{PAGES}instrukcja.txt" in short_pl and f"{PAGES}instructions-en.txt" in short_en
+assert "{{" not in short_pl + short_en and "pełną wersję" not in short_pl and "full version" not in short_en, "krótki prompt nie może odsyłać do wklejania pełnej wersji"
 open(P("krotki-prompt-gotowy.txt"), "w", encoding="utf-8").write(short_pl + "\n")
 open(P("short-prompt-en-ready.txt"), "w", encoding="utf-8").write(short_en + "\n")
 def instr(head, full, link_re, guide_txt):
