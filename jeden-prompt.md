@@ -28,6 +28,7 @@ Zrób moje podsumowanie roku 2026 w rozmowach z Tobą: animowane karty jak Spoti
    c=zlib.compressobj(9,zlib.DEFLATED,-15)
    print("{{PAGES}}#d="+base64.urlsafe_b64encode(c.compress(r)+c.flush()).decode().rstrip("="))
    Wynik podaj jako klikalny link z napisem „▶ Otwórz mój Wrapped na pełnym ekranie”. Link otwiera odtwarzacz w przeglądarce. Dane siedzą w części po #, więc nie trafiają na żaden serwer.
+   Użyj wyłącznie dokładnej linii wypisanej przez kod, w całości, nawet bardzo długiej. Nigdy nie pisz, nie zgaduj, nie skracaj i nie przepisuj sam części po #d=: link zrobiony ręcznie nie działa. Jeśli nie udało się uruchomić kodu, pomiń (b) i nie wspominaj o linku.
 (c) Strona w czacie: skopiuj DOKŁADNIE szablon poniżej i zamień tylko słowo TU_JSON na obiekt JSON z danymi. Nie dodawaj własnego kodu ani stylów.
    - Claude: utwórz z niej artefakt HTML. To wystarczy, link z punktu (b) jest wtedy dodatkiem.
    - ChatGPT: otwórz Canvas, wstaw stronę jako kod HTML i kliknij „Podgląd” (Preview), a potem ikonę pełnego ekranu. Bez Canvas pomiń ten punkt.

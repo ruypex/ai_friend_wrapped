@@ -26,6 +26,7 @@ Player locale. Set meta.lang to the code of the language the cards are written i
    c=zlib.compressobj(9,zlib.DEFLATED,-15)
    print("{{PAGES}}#d="+base64.urlsafe_b64encode(c.compress(r)+c.flush()).decode().rstrip("="))
    Give the result as a clickable link labelled "▶ Open my Wrapped full screen". The link opens the player in the browser. The data lives after the #, so it never reaches any server.
+   Use only the exact line the code printed, whole, however long it is. Never write, guess, shorten or retype the part after #d= yourself: a hand-made link is broken. If you could not run the code, skip (b) and say nothing about a link.
 (c) In-chat page: copy the template below EXACTLY and replace only the word TU_JSON with the JSON data object. Don't add your own code or styles.
    - Claude: create an HTML artifact from it. That's enough; the link from (b) is a bonus.
    - ChatGPT: open Canvas, put the page in as HTML code, click "Preview", then the full-screen icon. Without Canvas, skip this step.
