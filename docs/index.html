@@ -1361,6 +1361,12 @@ $('#demo').addEventListener('click',()=>{const d=demoData();if(d)startDeck(norma
  if(lm){(async()=>{try{const s64=lm[2].replace(/=+$/,''),b=atob(s64.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s64.length+3)%4)),u=Uint8Array.from(b,c=>c.charCodeAt(0));
    const txt=lm[1]==='j'?new TextDecoder().decode(u):await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
    try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(!loadFrom(txt)){$('#paste').value=txt}}catch(e){console.error(e);showErr('Ten link jest ucięty albo uszkodzony. Poproś czat o nowy link albo o same dane do wklejenia poniżej.')}})();return}
+ /* link pisany wprost przez czat, bez kodu: #t= JSON jako zwykły tekst (przeglądarka sama koduje spacje i cudzysłowy), #u= to samo ze spacjami zapisanymi jako _ */
+ const tm=/^#([tu])=([\s\S]+)$/.exec(location.hash);
+ if(tm){let txt=tm[1]==='u'?tm[2].replace(/_/g,' '):tm[2];txt=txt.replace(/%(?![0-9a-fA-F]{2})/g,'%25');try{txt=decodeURIComponent(txt)}catch(e){try{txt=unescape(txt)}catch(e2){}}
+  const a=txt.indexOf('{'),z=txt.lastIndexOf('}');if(a>=0&&z>a)txt=txt.slice(a,z+1);
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  if(!loadFrom(txt)){$('#paste').value=txt;showErr('Ten link jest ucięty albo uszkodzony. Poproś czat o nowy link albo o same dane do wklejenia poniżej.')}return}
  if(/^#demo\b/.test(location.hash)||/[?&]demo\b/.test(location.search)){const d=demoData();if(d){startDeck(normalize(d));return}}
  if(/^#karta-\d+$/.test(location.hash)){try{const sv=sessionStorage.getItem('afw');if(sv){startDeck(normalize(JSON.parse(sv)),{resume:true});return}}catch(e){}}
  document.documentElement.style.setProperty('--tint','#16181f')})();
