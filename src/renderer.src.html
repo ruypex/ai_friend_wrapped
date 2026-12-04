@@ -1227,6 +1227,11 @@ function demoData(){try{return JSON.parse($('#demo-data').textContent)}catch(e){
 $('#demo').addEventListener('click',()=>{const d=demoData();if(d)startDeck(normalize(d))});
 (function boot(){let inj=null;const raw=($('#wrapped-data').textContent||'').trim();try{inj=JSON.parse(raw)}catch(e){inj=null;if(raw&&raw!=='null'){try{inj=extract(raw)}catch(e2){$('#paste').value=raw;showErr(errText(e2))}}}
  if(inj&&typeof inj==='object'){try{const d=normalize(inj);INJ=true;startDeck(d,{resume:true});return}catch(e){console.error(e);showErr(errText(e))}}
+ /* link pełnoekranowy z czatu: dane w części po # (nie trafia na serwer); #d= base64url(deflate-raw(JSON)), #j= base64url(JSON) */
+ const lm=/^#([dj])=([A-Za-z0-9_\-]+={0,2})$/.exec(location.hash);
+ if(lm){(async()=>{try{const s64=lm[2].replace(/=+$/,''),b=atob(s64.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s64.length+3)%4)),u=Uint8Array.from(b,c=>c.charCodeAt(0));
+   const txt=lm[1]==='j'?new TextDecoder().decode(u):await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(!loadFrom(txt)){$('#paste').value=txt}}catch(e){console.error(e);showErr('Ten link jest ucięty albo uszkodzony. Poproś czat o nowy link albo o same dane do wklejenia poniżej.')}})();return}
  if(/^#demo\b/.test(location.hash)||/[?&]demo\b/.test(location.search)){const d=demoData();if(d){startDeck(normalize(d));return}}
  if(/^#karta-\d+$/.test(location.hash)){try{const sv=sessionStorage.getItem('afw');if(sv){startDeck(normalize(JSON.parse(sv)),{resume:true});return}}catch(e){}}
  document.documentElement.style.setProperty('--tint','#16181f')})();

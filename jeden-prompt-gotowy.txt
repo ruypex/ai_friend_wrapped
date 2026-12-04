@@ -12,12 +12,20 @@ Zrób moje podsumowanie roku 2026 w rozmowach z Tobą: animowane karty jak Spoti
 
 ## Wynik
 (a) „Tak Cię widzę”: 4–6 krótkich punktów i jedno zdanie o zakresie danych.
-(b) Strona: skopiuj DOKŁADNIE szablon poniżej i zamień tylko słowo TU_JSON na obiekt JSON z danymi. Nie dodawaj własnego kodu ani stylów.
-   - Claude: utwórz z niej artefakt HTML.
-   - ChatGPT: otwórz ją w Canvas jako HTML i pokaż podgląd. Bez Canvas: podaj ją w bloku ```html i dopisz: „Kliknij ▷ (Podgląd) w prawym górnym rogu bloku kodu, a jeśli go nie ma, zapisz kod jako plik .html i otwórz w przeglądarce”.
-   - Gemini: utwórz ją w Canvas jako stronę internetową (HTML) i pokaż podgląd.
-   - Inna platforma: podaj ją w bloku ```html z tym samym zdaniem o zapisaniu jako plik .html.
-(c) Jedno zdanie w stylu: „Coś nie siedzi albo wolisz coś wyciąć? Pisz, poprawię.” Przy poprawkach zmieniaj tylko JSON.
+(b) LINK PEŁNOEKRANOWY, najpewniejsza droga. Jeśli możesz uruchomić kod (Python w ChatGPT, wykonywanie kodu w Gemini, narzędzie analizy w Claude), uruchom ten kod, wstawiając obiekt JSON w miejsce TU_JSON:
+   import json,zlib,base64
+   DANE=json.loads(r'''TU_JSON''')
+   r=json.dumps(DANE,ensure_ascii=False,separators=(",",":")).encode()
+   c=zlib.compressobj(9,zlib.DEFLATED,-15)
+   print("https://ruypex.github.io/ai_friend_wrapped/#d="+base64.urlsafe_b64encode(c.compress(r)+c.flush()).decode().rstrip("="))
+   Wynik podaj jako klikalny link z napisem „▶ Otwórz mój Wrapped na pełnym ekranie”. Link otwiera odtwarzacz w przeglądarce. Dane siedzą w części po #, więc nie trafiają na żaden serwer.
+(c) Strona w czacie: skopiuj DOKŁADNIE szablon poniżej i zamień tylko słowo TU_JSON na obiekt JSON z danymi. Nie dodawaj własnego kodu ani stylów.
+   - Claude: utwórz z niej artefakt HTML. To wystarczy, link z punktu (b) jest wtedy dodatkiem.
+   - ChatGPT: otwórz Canvas, wstaw stronę jako kod HTML i kliknij „Podgląd” (Preview), a potem ikonę pełnego ekranu. Bez Canvas pomiń ten punkt.
+   - Gemini: otwórz Canvas, utwórz w nim stronę internetową (HTML), pokaż podgląd i powiększ go na pełny ekran.
+   - Inna platforma: pomiń ten punkt, jeśli nie umiesz pokazać podglądu HTML.
+(d) Jeśli nie udało się ani (b), ani (c): podaj sam JSON w bloku ```json i napisz: „Otwórz https://ruypex.github.io/ai_friend_wrapped/, wklej to w pole »Nie otworzył się? Wklej tu dane« i kliknij »Pokaż mój rok«”.
+(e) Jedno zdanie w stylu: „Coś nie siedzi albo wolisz coś wyciąć? Pisz, poprawię.” Przy poprawkach zmieniaj tylko JSON i podaj nowy link albo stronę.
 
 Szablon:
 <!doctype html>

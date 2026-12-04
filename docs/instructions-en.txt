@@ -14,12 +14,20 @@ Make my 2026 year in review from our conversations: animated cards like Spotify 
 
 ## Output
 (a) "How I see you": 4–6 short bullet points and one sentence about the data scope.
-(b) The page: copy the template below EXACTLY and replace only the word TU_JSON with the JSON data object. Don't add your own code or styles.
-   - Claude: create an HTML artifact from it.
-   - ChatGPT: open it in Canvas as HTML and show the preview. Without Canvas: give it in a ```html block and add: "Click ▷ (Preview) in the top right of the code block, and if it isn't there, save the code as an .html file and open it in a browser".
-   - Gemini: create it in Canvas as a web page (HTML) and show the preview.
-   - Other platform: give it in a ```html block with the same sentence about saving it as an .html file.
-(c) One sentence like: "Something off, or want something cut? Tell me and I'll fix it." When fixing, change only the JSON.
+(b) FULL-SCREEN LINK, the most reliable way. If you can run code (Python in ChatGPT, code execution in Gemini, the analysis tool in Claude), run this code with the JSON object in place of TU_JSON:
+   import json,zlib,base64
+   DATA=json.loads(r'''TU_JSON''')
+   r=json.dumps(DATA,ensure_ascii=False,separators=(",",":")).encode()
+   c=zlib.compressobj(9,zlib.DEFLATED,-15)
+   print("https://ruypex.github.io/ai_friend_wrapped/#d="+base64.urlsafe_b64encode(c.compress(r)+c.flush()).decode().rstrip("="))
+   Give the result as a clickable link labelled "▶ Open my Wrapped full screen". The link opens the player in the browser. The data lives after the #, so it never reaches any server.
+(c) In-chat page: copy the template below EXACTLY and replace only the word TU_JSON with the JSON data object. Don't add your own code or styles.
+   - Claude: create an HTML artifact from it. That's enough; the link from (b) is a bonus.
+   - ChatGPT: open Canvas, put the page in as HTML code, click "Preview", then the full-screen icon. Without Canvas, skip this step.
+   - Gemini: open Canvas, create a web page (HTML) in it, show the preview and expand it to full screen.
+   - Other platform: skip this step if you can't show an HTML preview.
+(d) If neither (b) nor (c) worked: give just the JSON in a ```json block and write: "Open https://ruypex.github.io/ai_friend_wrapped/, paste this into the »Didn't open? Paste the data here« box and click »Show my year«".
+(e) One sentence like: "Something off, or want something cut? Tell me and I'll fix it." When fixing, change only the JSON and give a new link or page.
 
 Template:
 <!doctype html>
