@@ -22,10 +22,26 @@ Tylko zwykły czat widzi Twoją pamięć i wcześniejsze rozmowy. GPT ma osobną
 ## Prywatność
 
 - Dane powstają w Twoim czacie i trafiają do jego dostawcy, jak każda rozmowa.
-- Odtwarzacz niczego nie wysyła. Z sieci ładuje tylko siebie, muzykę (z tej samej paczki na jsDelivr), fonty Google i bibliotekę animacji GSAP.
+- Domyślnie odtwarzacz niczego nie wysyła (wyjątek: opcjonalne krótkie linki, niżej). Z sieci ładuje tylko siebie, muzykę (z tej samej paczki na jsDelivr), fonty Google i bibliotekę animacji GSAP.
 - Lektor używa głosu przeglądarki albo funkcji „tts” Claude. Tekst kart nie trafia nigdzie poza nie.
 - Wklejone na stronie dane zostają w karcie przeglądarki (sessionStorage).
+- **Krótki link to świadome wyjątki od zasady „nic nie wysyłamy”.** Dane trafiają na serwer tylko po wyraźnej zgodzie: gdy klikniesz „Utwórz krótki link” na ostatniej karcie albo gdy asystent z narzędziem HTTP zapyta Cię i dostanie „tak”. Wtedy **każdy, kto ma link, może odtworzyć Twoje karty**. W adresie nie ma imienia ani treści (to 128 losowych bitów), link działa 30 dni, potem rekord jest usuwany z serwera, a odczyt po terminie zwraca 410. Usługa nie loguje treści ani adresów dostępowych. Wariant lokalny (`#d=`, artefakt, wklejenie JSON-a) działa jak dotąd i niczego nie wysyła.
 - Prompt każe pomijać tematy wrażliwe (zdrowie, seksualność, religia, polityka, finanse, sprawy prawne, prywatne sprawy innych osób) i pisać formą neutralną płciowo.
+
+## Krótkie linki (opcjonalne)
+
+Problem, który to rozwiązuje: po wygenerowaniu danych użytkownik dostaje link z całą talią w części `#d=` (w przykładzie 4222 znaki), a na telefonie nie powinien musieć kopiować JSON-a ani pobierać HTML-a. Krótki link ma stałą długość (około 70 znaków) niezależnie od rozmiaru talii:
+
+```
+https://ruypex.github.io/ai_friend_wrapped/?w=<22 znaki base64url>
+```
+
+- Usługa: [worker/](worker/) (Cloudflare Worker + D1, bez zależności). `POST /v1/wraps` przyjmuje JSON v1 i zwraca `201 {id, url, expires_at, retention_days}` dopiero po trwałym zapisie. `GET /v1/wraps/<id>` zwraca JSON, `410` po terminie, `404` dla nieznanego id.
+- Odtwarzacz (`docs/` na Pages) czyta `?w=<id>`, pobiera talię z usługi i używa zwykłej normalizacji. Jawny `?w=` ma pierwszeństwo przed danymi poprzedniego seansu, a `#karta-N` działa jak zawsze (odświeżenie wraca na tę samą kartę). Brak wyniku, wygaśnięcie i awaria sieci mają osobne komunikaty z ponowieniem.
+- Zapis z odtwarzacza: przycisk „Utwórz krótki link” na ostatniej karcie. Okno przed zapisem tłumaczy dostęp i czas ważności, zapis rusza dopiero po kliknięciu, a pokazany adres pochodzi wyłącznie z odpowiedzi `201`. Gdy zapis się nie uda (np. podgląd w artefakcie blokuje sieć), jest przycisk kopiowania danych do wklejenia na stronie odtwarzacza.
+- Zapis z czatu: instrukcja (blok `{{#ZAPIS}}` w promptach) każe asystentowi zapytać o zgodę i wysłać `POST` **tylko jeśli ma narzędzie HTTP lub akcję `save_wrapped`**. Samo czytanie instrukcji z GitHub Pages ani paczka npm takiej możliwości nie dają zwykłemu czatowi, więc bez narzędzia asystent zostaje przy linku `#d=` i artefakcie.
+- Włączenie: `zapis.api` w [ustawienia.json](ustawienia.json). Puste (stan domyślny) oznacza, że build nie dodaje do promptów instrukcji o zapisie, a odtwarzacz nie pokazuje przycisku. Adres wpisuje się **dopiero po** wdrożeniu usługi i weryfikacji publicznej wersji odtwarzacza.
+- Wdrożenie i kolejność wydania: [worker/README.md](worker/README.md).
 
 ## Pliki
 

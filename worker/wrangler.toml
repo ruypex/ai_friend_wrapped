@@ -1,0 +1,31 @@
+# Usługa krótkich linków AI Friend Wrapped (Cloudflare Worker + D1).
+# Wdrożenie wykonuje właściciel konta Cloudflare, zob. worker/README.md.
+name = "ai-friend-wrapped-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Nie zapisujemy żadnych logów z treścią żądań. Wyłączone też logi wywołań.
+[observability]
+enabled = false
+
+[vars]
+PAGES_BASE = "https://ruypex.github.io/ai_friend_wrapped/"
+# Źródła, z których przeglądarka może wołać API (bez końcowego slasha). Zapytania bez nagłówka Origin
+# (asystent z narzędziem HTTP) są dozwolone i podlegają limitowi tempa.
+ALLOWED_ORIGINS = "https://ruypex.github.io"
+RETENTION_DAYS = "30"
+MAX_BYTES = "262144"
+RATE_PER_HOUR = "10"
+MAX_ACTIVE = "20000"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ai-friend-wrapped"
+database_id = "WSTAW-ID-BAZY-PO-wrangler-d1-create"
+migrations_dir = "migrations"
+
+# Sprzątanie wygasłych rekordów raz na godzinę.
+[triggers]
+crons = ["17 * * * *"]
+
+# Opcjonalna sól do skrótu IP w limicie tempa: wrangler secret put RATE_SALT

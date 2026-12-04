@@ -1,0 +1,11 @@
+{
+  "name": "ai-friend-wrapped-api",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Krótkie linki do kart AI Friend Wrapped: Cloudflare Worker + D1.",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "license": "MIT"
+}

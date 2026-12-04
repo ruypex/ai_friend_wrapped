@@ -23,8 +23,18 @@ MIRROR = f"https://raw.githubusercontent.com/{GH}/{REPO}/main/docs/"  # zapasowy
 if GH == "TWOJ-LOGIN":
     print("UWAGA: w ustawienia.json wpisz swój login GitHub (pole github), inaczej adresy będą zaślepką.")
 
+# Krótkie linki: adres usługi z ustawienia.json ("zapis.api"). Puste = funkcja wyłączona: bloki
+# {{#ZAPIS}}...{{/ZAPIS}} znikają z promptów, a odtwarzacz nie pokazuje przycisku ani nie czyta ?w=.
+# Instrukcję kierującą do nowej funkcji włączamy dopiero po weryfikacji publicznego endpointu i odtwarzacza.
+ZAP = cfg.get("zapis", {})
+API = str(ZAP.get("api", "")).strip().rstrip("/")
+DNI = int(ZAP.get("dni", 30))
+MAXB = int(ZAP.get("max_bajtow", 262144))
+assert not API or re.fullmatch(r"https://[a-z0-9.-]+(:\d+)?(/[A-Za-z0-9._~/-]*)?", API), "zapis.api musi być adresem https bez końcowego /"
+
 def fill(s):
-    return s.replace("{{NPM}}", NPM).replace("{{PAGES}}", PAGES).replace("{{MIRROR}}", MIRROR)
+    s = re.sub(r"\{\{#ZAPIS\}\}(.*?)\{\{/ZAPIS\}\}\n?", (lambda m: m.group(1)) if API else "", s, flags=re.S)
+    return s.replace("{{NPM}}", NPM).replace("{{PAGES}}", PAGES).replace("{{MIRROR}}", MIRROR).replace("{{API}}", API).replace("{{DNI}}", str(DNI))
 
 # 1. prompt z bloku ```text w jeden-prompt.md
 md = open(os.path.join(UP, "jeden-prompt.md"), encoding="utf-8").read()
@@ -100,6 +110,9 @@ for k in mp3:
 for f in os.listdir(AD):
     if f.endswith(".js") and f[:-3] not in mp3:
         os.remove(os.path.join(AD, f))
+for mk, val in (('/*API*/""', json.dumps(API)), ("/*DAYS*/30", str(DNI)), ("/*MAXB*/262144", str(MAXB))):
+    assert src.count(mk) == 1, f"znacznik {mk} musi wystąpić raz w renderer.src.html"
+    src = src.replace(mk, val, 1)
 page = src.replace("/*DEMO*/", json.dumps(demo, ensure_ascii=False).replace("<", "\\u003c"), 1)
 assert "<!--ZBIERACZ-->" in page
 page = page.replace("<!--ZBIERACZ-->", prompt.replace("</script", "<\\/script"), 1)
@@ -168,4 +181,5 @@ open(P("package.json"), "w", encoding="utf-8").write(json.dumps(pkg, ensure_asci
 for name in ("docs/index.html", "dist/player.js"):
     raw = open(P(name), "rb").read()
     print(f"{name}: {len(raw):,} B, gz {len(gzip.compress(raw, 9)):,} B")
+print("zapis:", API or "WYŁĄCZONY (zapis.api puste)")
 print("prompt:", len(prompt), "znaków | strona:", PAGES, "| CDN:", f"https://cdn.jsdelivr.net/npm/{NPM}@{VER.split('.')[0]}/dist/player.js")

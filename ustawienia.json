@@ -1,6 +1,11 @@
 {
   "npm": "ai-friend-wrapped",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "github": "ruypex",
-  "repo": "ai_friend_wrapped"
+  "repo": "ai_friend_wrapped",
+  "zapis": {
+    "api": "",
+    "dni": 30,
+    "max_bajtow": 262144
+  }
 }
