@@ -60,7 +60,8 @@ ks = re.findall(r"```text\n(.*?)\n```", open(P("krotki-prompt.md"), encoding="ut
 assert len(ks) == 2, "krotki-prompt.md: dwa bloki ```text (PL, EN)"
 short_pl, short_en = fill(ks[0]), fill(ks[1])
 assert f"{PAGES}instrukcja.txt" in short_pl and f"{PAGES}instructions-en.txt" in short_en
-assert "{{" not in short_pl + short_en and "pełną wersję" not in short_pl and "full version" not in short_en, "krótki prompt nie może odsyłać do wklejania pełnej wersji"
+assert "{{" not in short_pl + short_en, "krótki prompt ma niewypełnione pola"
+assert "co mam włączyć" not in short_pl and "what to turn on" not in short_en, "krótki prompt nie pyta o ustawienia: czat bez dostępu ma odesłać po pełny prompt na stronę"
 open(P("krotki-prompt-gotowy.txt"), "w", encoding="utf-8").write(short_pl + "\n")
 open(P("short-prompt-en-ready.txt"), "w", encoding="utf-8").write(short_en + "\n")
 def instr(head, full, link_re, guide_txt):

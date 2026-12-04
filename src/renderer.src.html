@@ -292,7 +292,8 @@ body *{overflow-wrap:break-word}
    <ol>
     <li><div><b class="h3">Skopiuj prompt</b><span class="txt">Trzy zdania. Asystent sam przeczyta instrukcję z tej strony, zbierze Twój rok i od razu pokaże go jako animowane karty.</span>
      <div class="seg" id="pver" role="radiogroup" aria-label="Wersja promptu"><span class="note">Wersja:</span><button type="button" role="radio" aria-checked="true" data-v="short">Krótka</button><button type="button" role="radio" aria-checked="false" data-v="full">Pełna (czat bez internetu)</button></div>
-     <div class="seg" id="plat" hidden role="radiogroup" aria-label="Gdzie wkleisz prompt?"><span class="note">Gdzie wkleisz?</span><button type="button" role="radio" aria-checked="false" data-p="Claude">Claude</button><button type="button" role="radio" aria-checked="false" data-p="ChatGPT">ChatGPT</button><button type="button" role="radio" aria-checked="false" data-p="Gemini">Gemini</button><button type="button" role="radio" aria-checked="true" data-p="">Inny / nie wiem</button></div>
+     <div class="seg" id="plat" role="radiogroup" aria-label="Gdzie wkleisz prompt?"><span class="note">Gdzie wkleisz?</span><button type="button" role="radio" aria-checked="false" data-p="Claude">Claude</button><button type="button" role="radio" aria-checked="false" data-p="ChatGPT">ChatGPT</button><button type="button" role="radio" aria-checked="false" data-p="Gemini">Gemini</button><button type="button" role="radio" aria-checked="true" data-p="">Inny / nie wiem</button></div>
+     <p class="note" id="gnote" hidden>Gemini nie otwiera linków z czatu, więc dostajesz pełny prompt. Wklejasz go tak samo.</p>
      <div class="seg" id="plang" role="radiogroup" aria-label="Język promptu"><span class="note">Język promptu:</span><button type="button" role="radio" aria-checked="true" data-l="pl">Polski</button><button type="button" role="radio" aria-checked="false" data-l="en">English</button></div>
      <div class="row"><button class="btn pri" id="copy" type="button">Kopiuj prompt</button></div>
      <details id="hvd"><summary>Podejrzyj treść promptu</summary><pre id="hv"></pre></details></div></li>
@@ -1211,12 +1212,14 @@ const rdP=id=>(($(id)||{}).textContent||'').replace(/<\\\/script/gi,'<'+'/script
 /* wybór platformy: w sekcji „Wynik” zostaje tylko linia dla niej (krótszy prompt); „Inny / nie wiem” zostawia wszystkie */
 let PLAT='';const PL_RE=/^ {3}- (Claude|ChatGPT|Gemini|Inna platforma|Other platform): /;
 const promptFor=p=>PVER==='short'&&HVK[PLANG]&&!/^<!--/.test(HVK[PLANG])?HVK[PLANG]:p?HV.split('\n').filter(l=>{const m=PL_RE.exec(l);return!m||m[1]===p}).join('\n'):HV;
-function setPlat(p){PLAT=p;$$('#plat button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.p===p)));$('#hv').textContent=HV_OK?promptFor(p):'(Prompt nie został jeszcze wstawiony do tej strony.)'}
+let AUTOFULL=false;const setVer=v=>{PVER=v;$$('#pver button').forEach(x=>x.setAttribute('aria-checked',String(x.dataset.v===v)))};
+/* Gemini nie pobiera adresów z czatu: wybór Gemini sam przełącza na pełny prompt, inna platforma wraca do krótkiego */
+function setPlat(p){if(p==='Gemini'&&PVER==='short'){setVer('full');AUTOFULL=true}else if(p!=='Gemini'&&AUTOFULL){setVer('short');AUTOFULL=false}$('#gnote').hidden=p!=='Gemini';PLAT=p;$$('#plat button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.p===p)));$('#hv').textContent=HV_OK?promptFor(p):'(Prompt nie został jeszcze wstawiony do tej strony.)'}
 $$('#plat button').forEach(b=>b.addEventListener('click',()=>setPlat(b.dataset.p)));setPlat('');
 /* język promptu: angielska wersja ustawia meta.lang "en", więc karty też będą po angielsku */
 $$('#plang button').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.l;if(!HVS[l]||/^<!--ZBIERACZ/.test(HVS[l]))return;PLANG=l;HV=HVS[l];$$('#plang button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));setPlat(PLAT)}));
-/* wersja: krótka (asystent czyta instrukcję ze strony) albo pełna (zapas dla czatów bez internetu; wtedy wybór platformy) */
-$$('#pver button').forEach(b=>b.addEventListener('click',()=>{PVER=b.dataset.v;$$('#pver button').forEach(x=>x.setAttribute('aria-checked',String(x===b)));$('#plat').hidden=PVER==='short';setPlat(PLAT)}));
+/* wersja: krótka (asystent czyta instrukcję ze strony) albo pełna (zapas dla czatów bez internetu) */
+$$('#pver button').forEach(b=>b.addEventListener('click',()=>{AUTOFULL=false;setVer(b.dataset.v);setPlat(PLAT)}));
 $('#copy').addEventListener('click',async()=>{if(!HV_OK){toast('Prompt nie został jeszcze wstawiony.');return}const HV2=promptFor(PLAT);
  try{await navigator.clipboard.writeText(HV2);toast('Skopiowano. Wklej w swoim czacie.');return}catch(e){}
  try{const ta=h('textarea',{style:'position:fixed;opacity:0;top:0;left:0'});ta.value=HV2;document.body.append(ta);ta.select();const ok=document.execCommand('copy');ta.remove();if(ok){toast('Skopiowano. Wklej w swoim czacie.');return}}catch(e){}
