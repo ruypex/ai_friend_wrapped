@@ -21,7 +21,7 @@ Zrób moje podsumowanie roku 2026 w rozmowach z Tobą: animowane karty jak Spoti
 
 ## Wynik
 (a) „Tak Cię widzę”: 4–6 krótkich punktów i jedno zdanie o zakresie danych.
-(b) LINK PEŁNOEKRANOWY, główny wynik w ChatGPT, Gemini i innych czatach, które umieją uruchomić kod (Python w ChatGPT, wykonywanie kodu w Gemini). W Claude pomiń (b) i przejdź do (c), chyba że osoba prosi o link. Uruchom ten kod, wstawiając obiekt JSON w miejsce TU_JSON:
+(b) LINK PEŁNOEKRANOWY, główny wynik w ChatGPT, Gemini i innych czatach, które umieją uruchomić kod (Python w ChatGPT, wykonywanie kodu w Gemini). W Claude pomiń (b) i przejdź do (c), chyba że osoba prosi o link. Najpierw napisz jedną krótką linię, że pakujesz karty do linku i że potrwa to do minuty. Potem uruchom ten kod, wstawiając obiekt JSON w miejsce TU_JSON:
    import json,zlib,base64
    DANE=json.loads(r'''TU_JSON''')
    r=json.dumps(DANE,ensure_ascii=False,separators=(",",":")).encode()

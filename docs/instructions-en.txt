@@ -16,7 +16,7 @@ Player locale. Set meta.lang to the code of the language the cards are written i
 
 ## Output
 (a) "How I see you": 4–6 short bullet points and one sentence about the data scope.
-(b) FULL-SCREEN LINK, the main result in ChatGPT, Gemini and other chats that can run code (Python in ChatGPT, code execution in Gemini). In Claude, skip (b) and go to (c) unless the person asks for a link. Run this code with the JSON object in place of TU_JSON:
+(b) FULL-SCREEN LINK, the main result in ChatGPT, Gemini and other chats that can run code (Python in ChatGPT, code execution in Gemini). In Claude, skip (b) and go to (c) unless the person asks for a link. First tell the person in one short line that you are packing the cards into a link and that it takes up to a minute. Then run this code with the JSON object in place of TU_JSON:
    import json,zlib,base64
    DATA=json.loads(r'''TU_JSON''')
    r=json.dumps(DATA,ensure_ascii=False,separators=(",",":")).encode()
