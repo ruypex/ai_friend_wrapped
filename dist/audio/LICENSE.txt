@@ -1,4 +1,4 @@
-AI Friend Wrapped 2026: music (01.mp3 ... 15.mp3)
+AI Friend Wrapped 2026: music (01a.mp3 ... 18a.mp3, optional variants NNb.mp3, and their .js copies)
 
 Generated with Suno (Pro plan) for this project by ruypex.
 NOT covered by the MIT License of the player code.

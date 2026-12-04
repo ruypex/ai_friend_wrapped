@@ -51,7 +51,7 @@ Odpowiedz dokładnie w tej kolejności:
 1. „Tak Cię widzę”: 5–8 krótkich punktów po polsku z najważniejszymi rzeczami, które trafiły do JSON, oraz jedno zdanie o zakresie danych. Na końcu: „Jeśli coś jest nie tak albo wolisz coś pominąć, napisz, a poprawię JSON.”
 2. Jeden blok kodu ```json z poprawnym JSON (bez komentarzy, bez przecinków na końcu list, cudzysłowy proste, bez HTML i Markdown w wartościach). Nic po bloku.
 
-Limity: tytuły do 40 znaków, zdania do 140. `universe` 4–14 pozycji z `weight` 0–1; `eras` 2–5; `sideQuests` i `smallWins` do 5; `superpowers` 2–4, każda z konkretnym dowodem; `connections` 1–3; `remember` 1–3 pytania quizowe o prawdziwych, lekkich momentach (2–4 opcje, `answer` to indeks poprawnej); `futures` dokładnie 3: `strength` (rozwinięcie mocnej strony), `blend` (nieoczywiste połączenie zainteresowań), `joy` (coś lekkiego, dla przyjemności), każda z `why` i małym, realnym `firstStep`; co najmniej jedna z nich ma być czymś, czego nie było jeszcze w moich rozmowach. Nie zamieniaj pasji w pracę ani odpoczynku w zadanie. `world`: jeden z `atlas`, `cosmos`, `lab`, `garden`, `archive`, `cinema`, dobrany do charakteru mojego roku. `hue`: 0–359, kolor wiodący pasujący do mnie. `word`: jedno słowo na mój rok. `title`: unikalny tytuł mojego roku.
+Limity: tytuły do 40 znaków, zdania do 140. `universe` 4–14 pozycji z `weight` 0–1; `eras` 2–5; `sideQuests` i `smallWins` do 5; `superpowers` 2–4, każda z konkretnym dowodem; `connections` 1–3; `remember` 1–3 pytania quizowe o prawdziwych, lekkich momentach (2–4 opcje, `answer` to indeks poprawnej); `betweenUs` 1–3 prawdziwe, lekkie momenty z naszych rozmów: `fail` (coś nie wyszło), `surprise` (czymś się zaskoczyliśmy), `joke` (nasz powracający żart), `you` i `me` to krótkie parafrazy, bez form rodzajowych w czasie przeszłym; `futures` dokładnie 3: `strength` (rozwinięcie mocnej strony), `blend` (nieoczywiste połączenie zainteresowań), `joy` (coś lekkiego, dla przyjemności), każda z `why` i małym, realnym `firstStep`; co najmniej jedna z nich ma być czymś, czego nie było jeszcze w moich rozmowach. Nie zamieniaj pasji w pracę ani odpoczynku w zadanie. `world`: jeden z `atlas`, `cosmos`, `lab`, `garden`, `archive`, `cinema`, dobrany do charakteru mojego roku. `hue`: 0–359, kolor wiodący pasujący do mnie. `word`: jedno słowo na mój rok. `title`: unikalny tytuł mojego roku.
 
 Schemat (wartości są tylko przykładem formatu, NIE kopiuj ich):
 {"v":1,"kind":"ai-friend-wrapped",
@@ -68,6 +68,7 @@ Schemat (wartości są tylko przykładem formatu, NIE kopiuj ich):
  "connections":[{"a":"…","b":"…","insight":"…","kind":"interpretacja"}],
  "plotTwist":{"before":"…","after":"…","line":"…","src":"…"},
  "remember":[{"q":"…","options":["…","…","…"],"answer":0,"reveal":"…","src":"…"}],
+ "betweenUs":[{"type":"fail|surprise|joke","title":"…","you":"…","me":"…","line":"…","src":"…"}],
  "poster":{"format":"film|book","title":"…","tagline":"…","genre":"…","credits":["…","…"]},
  "funny":{"title":"…","line":"…","kind":"interpretacja","src":"…"},
  "futures":[{"door":"strength","title":"…","why":"…","firstStep":"…"},{"door":"blend",…},{"door":"joy",…}],

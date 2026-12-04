@@ -112,7 +112,7 @@ Ruch: kinetyczna typografia, płynne przejścia kart, morfowanie kształtów, ma
 Nawigacja: segmentowy pasek postępu, tap lewo/prawo, swipe, klawisze ← → i spacja, przyciski wstecz/dalej, zachowany stan interakcji, „Obejrzyj jeszcze raz”. Bez automatycznego przewijania kart z interakcją. Mobile-first (karta 9:16), piękny desktop (karta wyśrodkowana).
 Dostępność: prefers-reduced-motion (statyczne klatki, bez cząsteczek), kontrast, etykiety przycisków, żadnego automatycznego dźwięku.
 Bezpieczeństwo: wszystkie moje teksty wstawiaj przez textContent, nie innerHTML.
-Dane: najpierw zbuduj obiekt danych w formacie AIWRAPPED v1 (pola: meta, title, word, world, hue, stats, universe, eras, rabbitHole, sideQuests, smallWins, signature, superpowers, connections, plotTwist, remember, poster, funny, futures, message, finale, how; każdy element z `src` i `kind`), osadź go w pliku jako <script type="application/json" id="wrapped-data"> i renderuj karty wyłącznie z niego. Karta bez danych nie powstaje.
+Dane: najpierw zbuduj obiekt danych w formacie AIWRAPPED v1 (pola: meta, title, word, world, hue, stats, universe, eras, rabbitHole, sideQuests, smallWins, signature, superpowers, connections, plotTwist, remember, betweenUs, poster, funny, futures, message, finale, how; każdy element z `src` i `kind`), osadź go w pliku jako <script type="application/json" id="wrapped-data"> i renderuj karty wyłącznie z niego. Karta bez danych nie powstaje.
 </motion_and_technology>
 
 <unfold_my_wings>

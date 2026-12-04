@@ -6,10 +6,10 @@ Twój rok w rozmowach z AI jako animowane karty w stylu Spotify Wrapped. Ułożo
 
 ## Jak to działa (2 kroki)
 
-1. Skopiuj prompt ze strony powyżej (albo z [jeden-prompt-gotowy.txt](jeden-prompt-gotowy.txt)).
+1. Skopiuj prompt ze strony powyżej (albo z [jeden-prompt-gotowy.txt](jeden-prompt-gotowy.txt)). Na stronie wybierz platformę, a prompt będzie krótszy o instrukcje dla pozostałych.
 2. Wklej go w swoim **zwykłym** czacie Claude, ChatGPT albo Gemini, z włączoną pamięcią.
 
-Asystent zbiera materiał o Twoim roku i od razu pokazuje Wrapped w czacie (artefakt w Claude, Canvas w ChatGPT i Gemini). Karty lecą same, każda ma własną muzykę, a cząsteczki w tle pulsują do basu. Można też włączyć lektora, który czyta karty. Pod spodem jest mała strona z Twoimi danymi i jednym skryptem, który ładuje odtwarzacz z [jsDelivr](https://www.jsdelivr.com/) (paczka npm [`ai-friend-wrapped`](https://www.npmjs.com/package/ai-friend-wrapped)). Jeśli czat zablokuje skrypt, strona po kilku sekundach pokaże link do odtwarzacza i dane do wklejenia.
+Asystent zbiera materiał o Twoim roku i od razu pokazuje Wrapped w czacie (artefakt w Claude, Canvas w ChatGPT i Gemini). Karty lecą same i każda ma własną muzykę. Teksty wchodzą na bity, karta zmienia się na „raz”, a tło powoli obraca się w tempie utworu. Można też włączyć lektora, który czyta karty. Pod spodem jest mała strona z Twoimi danymi i jednym skryptem, który ładuje odtwarzacz z [jsDelivr](https://www.jsdelivr.com/) (paczka npm [`ai-friend-wrapped`](https://www.npmjs.com/package/ai-friend-wrapped)). Jeśli czat zablokuje skrypt, strona po kilku sekundach pokaże link do odtwarzacza i dane do wklejenia.
 
 ### Dlaczego zwykły czat, a nie GPT, Gem czy artefakt
 
@@ -29,10 +29,11 @@ Tylko zwykły czat widzi Twoją pamięć i wcześniejsze rozmowy. GPT ma osobną
 |---|---|
 | [jeden-prompt.md](jeden-prompt.md) | Źródło promptu (z `{{NPM}}` i `{{PAGES}}`) i opis |
 | [jeden-prompt-gotowy.txt](jeden-prompt-gotowy.txt) | Prompt do rozdania, z prawdziwymi adresami (generowany) |
+| [przewodnik.md](przewodnik.md) | Pełny przewodnik dla asystenta (wszystkie pola, ton, statystyki). Build publikuje go jako `docs/przewodnik.txt` i `dist/przewodnik.txt`, a krótki prompt linkuje do niego |
 | [schemat-danych.md](schemat-danych.md) | Format danych `AIWRAPPED` v1 |
 | [docs/index.html](docs/index.html) | Strona startowa i odtwarzacz (GitHub Pages) |
 | [dist/player.js](dist/player.js) | Odtwarzacz jako jeden skrypt (npm, generowany) |
-| [dist/audio/](dist/audio/) | 15 instrumentali, po jednym na kartę (48 s, pętla) |
+| [dist/audio/](dist/audio/) | 18 instrumentali, po jednym na kartę (pętle 40–55 s), siatka bitów `beats.json` i wersje `.js` dla artefaktów (generowane) |
 | [src/](src/) | Źródło odtwarzacza i dane demo |
 | [zbuduj.py](zbuduj.py), [ustawienia.json](ustawienia.json) | Budowanie `docs/`, `dist/`, `package.json` i gotowego promptu |
 | [statystyki_z_eksportu.py](statystyki_z_eksportu.py) | Prawdziwe statystyki z eksportu ChatGPT / Claude / Gemini |
@@ -69,35 +70,40 @@ Zmiana w odtwarzaczu: edytuj `src/renderer.src.html`, podnieś `version` w `usta
 npm publish --access public
 ```
 
-Prompt ładuje `ai-friend-wrapped@1`, więc każda wersja 1.x trafia do wszystkich (jsDelivr odświeża zakres wersji z opóźnieniem; od razu po wydaniu otwórz `https://purge.jsdelivr.net/npm/ai-friend-wrapped@1/dist/player.js`). Zmiany niezgodne wstecz wydawaj jako 2.0.0 i zaktualizuj prompt.
+Prompt od wersji 2.0 ładuje `ai-friend-wrapped@2`, więc każda wersja 2.x trafia do wszystkich (jsDelivr odświeża zakres wersji z opóźnieniem; od razu po wydaniu otwórz `https://purge.jsdelivr.net/npm/ai-friend-wrapped@2/dist/player.js`). Stare prompty z `@1` dalej działają na wersji 1.x. Zmiany niezgodne wstecz wydawaj jako 3.0.0 i zaktualizuj prompt.
 
-Po wydaniu wyczyść też cache muzyki, jeśli podmieniono pliki (`https://purge.jsdelivr.net/npm/ai-friend-wrapped@1/dist/audio/01.mp3` itd.).
+Po wydaniu wyczyść też cache muzyki, jeśli podmieniono pliki (`https://purge.jsdelivr.net/npm/ai-friend-wrapped@2/dist/audio/01a.mp3` i `01a.js` itd.).
 
 Kod z tej paczki uruchamia się w czatach wszystkich użytkowników: konto npm z weryfikacją dwuetapową i tylko Ty z uprawnieniem do publikacji.
 
 ## Muzyka
 
-15 instrumentali wygenerowanych w [Suno](https://suno.com) (plan Pro) specjalnie do tego projektu. Każdy ma 48 sekund, głośność wyrównaną do −16 LUFS i gra w pętli. Przy zmianie karty muzyka płynnie się przenika, a pod lektorem cichnie.
+18 instrumentali wygenerowanych w [Suno](https://suno.com) (plan Pro) specjalnie do tego projektu, po jednym na kartę: mocny, nieoczywisty, eksperymentalny bit. Z każdego utworu skrypt analizy wycina najmocniejszy fragment o długości pełnych fraz (16–32 takty, 40–55 s), zaczynający się na „raz”, i wyrównuje głośność do −15 LUFS. Fragment gra w pętli.
 
-| Plik | Utwór | Karty |
-|---|---|---|
-| 01.mp3 | Otwarcie | otwarcie |
-| 02.mp3 | Wszechświat | wszechświat tematów |
-| 03.mp3 | Ery | ery |
-| 04.mp3 | Królicza nora | nora bez dna |
-| 05.mp3 | Poboczne questy | questy poboczne |
-| 06.mp3 | Małe wygrane | małe wygrane |
-| 07.mp3 | Twój styl | statystyki, styl |
-| 08.mp3 | Supermoce | supermoce |
-| 09.mp3 | Połączenia | połączenia |
-| 10.mp3 | Zwrot akcji | zwrot akcji |
-| 11.mp3 | Quiz i śmiechy | quiz, „to było dobre” |
-| 12.mp3 | Plakat | plakat |
-| 13.mp3 | Trzy drzwi | trzy drzwi |
-| 14.mp3 | List | list |
-| 15.mp3 | Finał | finał |
+Odtwarzacz zna tempo i siatkę bitów każdego pliku (`dist/audio/beats.json`, build wstawia ją do kodu). Teksty wchodzą na bity, auto-przewijanie zmienia kartę na „raz”, nowy utwór startuje od swojego pierwszego mocnego bitu, a tło obraca się w tempie. Pod lektorem muzyka cichnie.
 
-Podmiana utworu: wrzuć nowy plik pod tą samą nazwą do `dist/audio/` (MP3, ok. 48 s, najlepiej z wyciszeniem na końcu), podnieś wersję i wydaj paczkę. Przypisanie kart do plików jest w `TRK` w `src/renderer.src.html`.
+| Plik | Utwór | Karta | BPM |
+|---|---|---|---|
+| 01a.mp3 | Otwarcie | otwarcie | 129 |
+| 02a.mp3 | Liczby | liczby | 94 |
+| 03a.mp3 | Wszechświat | kosmos tematów | 136 |
+| 04a.mp3 | Ery | ery | 132 |
+| 05a.mp3 | Nora | nora bez dna | 128 |
+| 06a.mp3 | Quiz | quiz | 140 |
+| 07a.mp3 | Questy | questy poboczne | 115 |
+| 08a.mp3 | To było dobre | „to było dobre” | 129 |
+| 09a.mp3 | Plakat | plakat | 130 |
+| 10a.mp3 | Twój styl | firmowy ruch | 91 |
+| 11a.mp3 | Połączenia | połączenia | 126 |
+| 12a.mp3 | Zwrot akcji | zwrot akcji | 119 |
+| 13a.mp3 | Małe wygrane | małe wygrane | 125 |
+| 14a.mp3 | Supermoce | supermoce | 144 |
+| 15a.mp3 | Trzy drzwi | trzy drzwi | 133 |
+| 16a.mp3 | Między nami | między nami | 119 |
+| 17a.mp3 | List | list | 89 |
+| 18a.mp3 | Finał | finał | 132 |
+
+Warianty: każdy utwór może mieć drugi wariant `NNb.mp3`. Jeśli jest, odtwarzacz gra warianty na zmianę (przy kolejnych seansach w tej samej karcie przeglądarki). Dodanie utworu: pełny utwór z Suno jako `NNx.mp3` albo `.wav` do jednego folderu, potem `python3 -I beats2.py FOLDER dist/audio NNx` ([beats2.py](beats2.py) w repozytorium, wymaga ffmpeg i numpy), build i wydanie. Przypisanie kart do numerów jest w `TRK` w `src/renderer.src.html`.
 
 **Licencja muzyki:** pliki z `dist/audio/` nie są objęte licencją MIT. Wolno ich używać razem z tym odtwarzaczem. Inne użycie tylko za zgodą autora repozytorium.
 
@@ -106,6 +112,7 @@ Podmiana utworu: wrzuć nowy plik pod tą samą nazwą do `dist/audio/` (MP3, ok
 - Przeglądarki nie pozwalają grać dźwięku bez kliknięcia, dlatego Wrapped zaczyna się od ekranu „Odpalamy” (albo „Bez dźwięku”).
 
 - Artefakty Claude ładują skrypty tylko z `cdn.jsdelivr.net/npm/` (oraz kilku innych CDN), więc odtwarzacz musi być na npm; GitHub Pages sam nie wystarczy.
+- W artefakcie Claude dźwięk wolno brać tylko z adresów `data:` i `blob:`. Dlatego każdy utwór jest też w paczce jako skrypt `NNx.js` z base64 (build generuje go z MP3), a odtwarzacz robi z niego `blob:`. To ok. 1,3 raza więcej danych niż sam MP3.
 - W ramce czatu (artefakt, Canvas) pobieranie plików jest zwykle zablokowane, więc „Zapisz PNG” i „Nagraj film” pokazują się tylko na stronie GitHub Pages.
 - ChatGPT Canvas: dostęp do sieci w podglądzie zależy od ustawień (w kontach firmowych bywa wyłączony). Gemini Canvas: ładowanie skryptów z CDN niesprawdzone.
 

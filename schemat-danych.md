@@ -69,6 +69,9 @@ Jeden obiekt JSON łączy wszystkie trzy wersje. Powstaje w zwykłym czacie osob
   "remember": [
     { "q": "Jakie pytanie padło w środku nocy w marcu?", "options": ["Czy glina może zamarznąć", "Jak nazwać kota", "Czym jest stożek Orton"], "answer": 0, "reveal": "Odpowiedź: tak, i lepiej, żeby nie musiała.", "src": "rozmowa z marca" }
   ],
+  "betweenUs": [
+    { "type": "joke", "title": "Bogdan", "you": "Bogdan znowu urósł dwa razy.", "me": "Mam nadzieję, że chodzi o zakwas, a nie o sąsiada.", "line": "Od lutego Bogdan ma stałe miejsce w naszych rozmowach.", "src": "rozmowy z lutego" }
+  ],
   "poster": { "format": "film", "title": "Ogień i cierpliwość", "tagline": "Jedna miska. Siedem szkliw. Zero instrukcji.", "genre": "komedia rzemieślnicza", "credits": ["W rolach głównych: Ola i piec", "Gościnnie: popiół z jabłoni"] },
   "funny": { "title": "Najczęstsze otwarcie rozmowy", "line": "„Szybkie pytanie” — i godzina o szkliwach.", "kind": "interpretacja", "src": "wzór z wielu rozmów" },
   "futures": [
@@ -103,6 +106,7 @@ Jeden obiekt JSON łączy wszystkie trzy wersje. Powstaje w zwykłym czacie osob
 | `superpowers` | 2–4 |
 | `connections` | 1–3 |
 | `remember` | 1–3 pytania, 2–4 opcje, `answer` = indeks |
+| `betweenUs` | 1–3 momenty z Waszych rozmów: `type` = `fail` (coś nie wyszło), `surprise` (zaskoczenie), `joke` (wspólny żart); `you` i `me` to krótkie parafrazy, nie cytaty (karta „Między nami”, od 2.0) |
 | `poster.format` | `film` albo `book` |
 | `futures` | dokładnie 3, `door` = `strength`, `blend`, `joy` |
 | `message.callbacks` | 1–3 zdania, każde odnosi się do prawdziwej rzeczy z roku |

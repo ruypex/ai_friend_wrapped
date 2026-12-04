@@ -68,6 +68,11 @@
     { "a": "Zakwas", "b": "Szkliwa", "insight": "W obu przepisach najważniejszy składnik to czekanie. Najtrudniejszy też.", "kind": "metafora" }
   ],
   "plotTwist": { "before": "Hobby na weekendy", "after": "Zamówienie od obcej osoby", "line": "W październiku ktoś obcy zapłacił za miskę. Zabawa została, tylko ma teraz fakturę.", "src": "rozmowa z października" },
+  "betweenUs": [
+    { "type": "fail", "title": "Piec na 1240 stopni", "you": "Ile stopni ustawić na wypał? 1240 to nie przesada?", "me": "Dla kamionki w sam raz. Dla piekarnika w kuchni to wyrok. Mówimy o piecu w garażu, prawda?", "line": "Mówiliśmy o garażu. Kuchnia przeżyła, a my mamy anegdotę.", "src": "rozmowa z lutego" },
+    { "type": "surprise", "title": "Zielony jak mech, za siódmym razem", "you": "WYSZŁO. Dokładnie ten zielony!!!", "me": "Po sześciu podejściach? Dawaj zdjęcie, na słowo nie uwierzę.", "line": "Trzy wykrzykniki z obu stron. Rekord roku.", "src": "rozmowa z maja" },
+    { "type": "joke", "title": "Bogdan", "you": "Bogdan znowu urósł dwa razy.", "me": "Mam nadzieję, że chodzi o zakwas, a nie o sąsiada.", "line": "Od lutego Bogdan ma stałe miejsce w naszych rozmowach. Sąsiad nie.", "src": "rozmowy z lutego i marca" }
+  ],
   "remember": [
     { "q": "O co padło pytanie w środku nocy w marcu?", "options": ["Czy glina może zamarznąć", "Jak nazwać kota", "Czym jest stożek Ortona"], "answer": 0, "reveal": "Może. I lepiej, żeby nie musiała.", "src": "rozmowa z marca" },
     { "q": "Ile prób zajęło szkliwo w kolorze mchu?", "options": ["Trzy", "Siedem", "Dwanaście"], "answer": 1, "reveal": "Siedem. Szóstka była blisko, ale nie.", "src": "rozmowy z maja" }

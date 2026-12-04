@@ -32,10 +32,40 @@ assert m, "brak bloku ```text w jeden-prompt.md"
 prompt = fill(m.group(1))
 assert "{{" not in prompt, "zostały niepodmienione {{...}} w prompcie"
 open(os.path.join(UP, "jeden-prompt-gotowy.txt"), "w", encoding="utf-8").write(prompt + "\n")
+assert f"{PAGES}przewodnik.txt" in prompt, "prompt musi linkować przewodnik"
+
+# 1b. przewodnik dla asystenta: szczegóły, których nie ma w krótkim prompcie (Pages + paczka npm)
+pm = re.search(r"```text\n(.*?)\n```\s*$", open(P("przewodnik.md"), encoding="utf-8").read(), re.S)
+assert pm, "brak bloku ```text w przewodnik.md"
+guide = fill(pm.group(1)) + "\n"
+assert "{{" not in guide
+for name in ("docs/przewodnik.txt", "dist/przewodnik.txt"):
+    open(P(name), "w", encoding="utf-8").write(guide)
 
 # 2. strona: renderer + demo + prompt
 src = open(P("src", "renderer.src.html"), encoding="utf-8").read()
 demo = json.load(open(P("src", "demo.json"), encoding="utf-8"))
+
+# muzyka: dist/audio/NNa.mp3 i NNb.mp3 + siatka bitów z dist/audio/beats.json (wynik analizy offline)
+import base64
+AD = P("dist", "audio")
+beats = json.load(open(os.path.join(AD, "beats.json"), encoding="utf-8"))
+mp3 = sorted(f[:-4] for f in os.listdir(AD) if f.endswith(".mp3"))
+assert mp3 == sorted(beats), f"dist/audio: pliki mp3 {mp3} nie zgadzają się z beats.json {sorted(beats)}"
+assert all(re.fullmatch(r"(0[1-9]|1[0-8])[ab]", k) for k in mp3), "nazwy utworów: 01a … 18b"
+brak = [f"{i:02d}" for i in range(1, 19) if not any(k.startswith(f"{i:02d}") for k in mp3)]
+if brak:
+    print("UWAGA: brak obu wariantów utworów", ", ".join(brak), "(karty dostaną inny utwór)")
+BEATS = {k: {"b": v["bpm"], "t": v["t0"], "d": v["down"], "l": v["len"], "e": v.get("energy", .5), "p": v.get("punch", .5)} for k, v in sorted(beats.items())}
+assert src.count("/*BEATS*/{}") == 1
+src = src.replace("/*BEATS*/{}", json.dumps(BEATS, separators=(",", ":")), 1)
+# artefakt Claude: media tylko z data:/blob:, więc każdy utwór także jako skrypt z base64 (ładowany przez <script> z jsDelivr)
+for k in mp3:
+    b64 = base64.b64encode(open(os.path.join(AD, k + ".mp3"), "rb").read()).decode()
+    open(os.path.join(AD, k + ".js"), "w").write(f'(window.__afwA=window.__afwA||{{}})["{k}"]="{b64}";\n')
+for f in os.listdir(AD):
+    if f.endswith(".js") and f[:-3] not in mp3:
+        os.remove(os.path.join(AD, f))
 page = src.replace("/*DEMO*/", json.dumps(demo, ensure_ascii=False).replace("<", "\\u003c"), 1)
 assert "<!--ZBIERACZ-->" in page
 page = page.replace("<!--ZBIERACZ-->", prompt.replace("</script", "<\\/script"), 1)
@@ -83,9 +113,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 """
 open(P("dist", "player.js"), "w", encoding="utf-8").write(player)
 
-# muzyka: 15 instrumentali w dist/audio (publikowane w paczce npm, ładowane z jsDelivr)
-mp3 = sorted(f for f in os.listdir(P("dist", "audio")) if f.endswith(".mp3"))
-assert mp3 == [f"{i:02d}.mp3" for i in range(1, 16)], "w dist/audio musi być 01.mp3 … 15.mp3"
 
 # 4. package.json
 pkg = {
